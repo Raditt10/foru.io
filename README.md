@@ -47,20 +47,11 @@ Saat doi menjawab **"IYA mau!"**, notifikasi real-time langsung terkirim ke serv
 
 ## Preview
 
-### Desktop
+<div align="center">
 
-<p align="center">
-  <img src="./screenshot/landscape1.png" width="49%" alt="Desktop - halaman utama" />
-  <img src="./screenshot/landscape2.png" width="49%" alt="Desktop - halaman target" />
-</p>
-<p align="center"><sub>Halaman utama &nbsp;·&nbsp; Halaman target</sub></p>
+<img src="./.github/preview.svg" alt="Preview: desktop halaman utama, halaman target, dan mobile" width="100%" />
 
-### Mobile
-
-<p align="center">
-  <img src="./screenshot/potrait.png" width="260" alt="Mobile - halaman utama" />
-</p>
-<p align="center"><sub>Halaman utama</sub></p>
+</div>
 
 ## Tech Stack
 
