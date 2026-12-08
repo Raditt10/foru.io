@@ -13,100 +13,70 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Vite_7-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=white" alt="GSAP" />
-  <img src="https://img.shields.io/badge/Express_5-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
-  <img src="https://img.shields.io/badge/Discord.js_v14-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord.js" />
-</p>
-
-<p>
-  <a href="#-fitur">Fitur</a> •
-  <a href="#-preview">Preview</a> •
-  <a href="#-tech-stack">Tech Stack</a> •
-  <a href="#-memulai">Memulai</a> •
-  <a href="#-konfigurasi">Konfigurasi</a> •
-  <a href="#-api">API</a> •
-  <a href="#-lisensi">Lisensi</a>
+  <a href="#fitur">Fitur</a> •
+  <a href="#preview">Preview</a> •
+  <a href="#tech-stack">Tech Stack</a> •
+  <a href="#memulai">Memulai</a> •
+  <a href="#konfigurasi">Konfigurasi</a> •
+  <a href="#api">API</a> •
+  <a href="#lisensi">Lisensi</a>
 </p>
 
 </div>
 
 ---
 
-## 📖 Tentang
+## Tentang
 
 **foru.io** adalah aplikasi web interaktif untuk "nembak" seseorang secara kreatif. Buat link personal lewat Discord bot atau langsung, lalu kirim ke doi. Halaman yang terbuka menampilkan animasi amplop, countdown, dan tombol **"gamau"** yang kabur setiap kali didekati.
 
 Saat doi menjawab **"IYA mau!"**, notifikasi real-time langsung terkirim ke server Discord kamu.
 
-## ✨ Fitur
+## Fitur
 
-| | Fitur | Deskripsi |
-| :-: | :--- | :--- |
-| 💌 | **Animasi Amplop** | Pembuka halaman dengan animasi GSAP yang halus. |
-| ⏳ | **Countdown** | Membangun suasana sebelum pertanyaan utama muncul. |
-| 🏃 | **Tombol "Gamau" Kabur** | Tombol penolakan yang berpindah posisi saat didekati. |
-| 🎉 | **Confetti** | Efek perayaan saat jawaban "IYA mau!" dipilih. |
-| 🤖 | **Discord Bot** | Command `!tembak <nama>` / `!gombal <nama>` untuk generate link personal. |
-| 🔔 | **Discord Webhook** | Notifikasi real-time ketika target menerima. |
-| 📱 | **Responsif** | Optimal di desktop maupun mobile. |
-| 🐳 | **Docker Ready** | Deploy frontend + backend dengan satu perintah. |
+| Fitur | Deskripsi |
+| :--- | :--- |
+| **Animasi Amplop** | Pembuka halaman dengan animasi GSAP yang halus. |
+| **Countdown** | Membangun suasana sebelum pertanyaan utama muncul. |
+| **Tombol "Gamau" Kabur** | Tombol penolakan yang berpindah posisi saat didekati. |
+| **Confetti** | Efek perayaan saat jawaban "IYA mau!" dipilih. |
+| **Discord Bot** | Command `!tembak <nama>` / `!gombal <nama>` untuk generate link personal. |
+| **Discord Webhook** | Notifikasi real-time ketika target menerima. |
+| **Responsif** | Optimal di desktop maupun mobile. |
+| **Docker Ready** | Deploy frontend + backend dengan satu perintah. |
 
-## 🖼 Preview
+## Preview
 
-<div align="center">
-  <table>
-    <tr>
-      <td align="center">
-        <img src="./screenshot/landscape1.png" width="360" alt="Desktop - halaman utama" />
-        <br/><sub><b>Desktop</b> — Halaman utama</sub>
-      </td>
-      <td align="center">
-        <img src="./screenshot/landscape2.png" width="360" alt="Desktop - halaman target" />
-        <br/><sub><b>Desktop</b> — Halaman target</sub>
-      </td>
-    </tr>
-    <tr>
-      <td colspan="2" align="center">
-        <img src="./screenshot/potrait.png" width="220" alt="Mobile - halaman utama" />
-        <br/><sub><b>Mobile</b> — Halaman utama</sub>
-      </td>
-    </tr>
-  </table>
-</div>
+### Desktop
 
-## 🛠 Tech Stack
+<p align="center">
+  <img src="./screenshot/landscape1.png" width="49%" alt="Desktop - halaman utama" />
+  <img src="./screenshot/landscape2.png" width="49%" alt="Desktop - halaman target" />
+</p>
+<p align="center"><sub>Halaman utama &nbsp;·&nbsp; Halaman target</sub></p>
 
-<table>
-  <tr>
-    <th align="left">Frontend</th>
-    <th align="left">Backend</th>
-    <th align="left">Infrastruktur</th>
-  </tr>
-  <tr valign="top">
-    <td>
-      React 19<br/>
-      Vite 7<br/>
-      TypeScript 5.9<br/>
-      GSAP 3.14<br/>
-      canvas-confetti
-    </td>
-    <td>
-      Node.js 20<br/>
-      Express 5<br/>
-      Discord.js 14<br/>
-      dotenv, cors
-    </td>
-    <td>
-      Docker &amp; Docker Compose<br/>
-      Nginx (static serving)
-    </td>
-  </tr>
-</table>
+### Mobile
 
-## 📂 Struktur Project
+<p align="center">
+  <img src="./screenshot/potrait.png" width="260" alt="Mobile - halaman utama" />
+</p>
+<p align="center"><sub>Halaman utama</sub></p>
+
+## Tech Stack
+
+| Layer | Teknologi | Kegunaan |
+| :--- | :--- | :--- |
+| Frontend | <img src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React_19" /> | Library UI |
+| Frontend | <img src="https://img.shields.io/badge/Vite_7-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite_7" /> | Build tool & dev server |
+| Frontend | <img src="https://img.shields.io/badge/TypeScript_5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript_5.9" /> | Type safety |
+| Frontend | <img src="https://img.shields.io/badge/GSAP_3.14-88CE02?style=for-the-badge&logo=greensock&logoColor=white" alt="GSAP_3.14" /> | Animasi |
+| Backend | <img src="https://img.shields.io/badge/Node.js_20-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js_20" /> | Runtime |
+| Backend | <img src="https://img.shields.io/badge/Express_5-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express_5" /> | REST API |
+| Backend | <img src="https://img.shields.io/badge/Discord.js_14-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord.js_14" /> | Bot & webhook |
+| Infrastruktur | <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" /> | Containerisasi |
+| Infrastruktur | <img src="https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white" alt="Nginx" /> | Static serving |
+
+## Struktur Project
 
 ```
 foru.io/
@@ -122,7 +92,7 @@ foru.io/
 └── docker-compose.yml
 ```
 
-## 🚀 Memulai
+## Memulai
 
 ### Prasyarat
 
@@ -159,7 +129,7 @@ docker compose up -d --build
 
 Aplikasi tersedia di `http://localhost:4001`.
 
-## ⚙️ Konfigurasi
+## Konfigurasi
 
 Buat file `backend/.env`:
 
@@ -177,7 +147,7 @@ DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/xxx/yyy
 FRONTEND_URL=https://for-u.io
 ```
 
-## 💬 Penggunaan
+## Penggunaan
 
 **Via Discord**
 
@@ -189,14 +159,14 @@ Bot akan membalas dengan link personal, contoh: `https://for-u.io/?target=NamaDi
 
 **Manual** — cukup tambahkan query `?target=<nama>` ke URL frontend.
 
-## 🔌 API
+## API
 
 | Method | Endpoint | Deskripsi |
 | :--- | :--- | :--- |
 | `GET` | `/api/health` | Health check server. |
 | `POST` | `/api/track` | Mencatat jawaban & mengirim notifikasi ke Discord webhook. |
 
-## 🤝 Kontribusi
+## Kontribusi
 
 Kontribusi sangat terbuka!
 
@@ -206,12 +176,12 @@ Kontribusi sangat terbuka!
 4. Push ke branch: `git push origin feat/fitur-baru`
 5. Buka Pull Request
 
-## 📄 Lisensi
+## Lisensi
 
 Didistribusikan di bawah **MIT License**. Lihat [`LICENSE`](./LICENSE) untuk detail.
 
 ---
 
 <div align="center">
-  <sub>Dibuat dengan 💖 oleh <a href="https://github.com/Raditt10">Raditt10</a></sub>
+  <sub>Dibuat oleh <a href="https://github.com/Raditt10">Raditt10</a></sub>
 </div>
