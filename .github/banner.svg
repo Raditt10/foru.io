@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="foru.io — Interactive love confession web">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5f8f"/>
+      <stop offset="0.55" stop-color="#e0407a"/>
+      <stop offset="1" stop-color="#7b2ff7"/>
+    </linearGradient>
+    <path id="h" d="M0 -6 C-6 -16 -22 -14 -22 -1 C-22 10 -8 18 0 26 C8 18 22 10 22 -1 C22 -14 6 -16 0 -6Z"/>
+  </defs>
+  <rect width="1200" height="360" rx="24" fill="url(#bg)"/>
+  <g fill="#fff">
+    <use href="#h" transform="translate(110 80) scale(1.6) rotate(-15)" opacity=".18"/>
+    <use href="#h" transform="translate(1080 90) scale(2.2) rotate(12)" opacity=".15"/>
+    <use href="#h" transform="translate(980 290) scale(1.1) rotate(-8)" opacity=".22"/>
+    <use href="#h" transform="translate(200 290) scale(0.9) rotate(18)" opacity=".2"/>
+    <use href="#h" transform="translate(1150 220) scale(0.7)" opacity=".25"/>
+    <use href="#h" transform="translate(40 200) scale(0.6)" opacity=".25"/>
+    <use href="#h" transform="translate(600 92) scale(1.5)" opacity=".95"/>
+  </g>
+  <text x="600" y="210" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="88" font-weight="800" fill="#fff" letter-spacing="-2">foru.io</text>
+  <text x="600" y="262" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#fff" opacity=".9">Interactive Love Confession Web · React · Express · Discord</text>
+</svg>
