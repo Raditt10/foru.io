@@ -28,9 +28,8 @@
 
 ## Tentang
 
-**foru.io** adalah aplikasi web interaktif untuk "nembak" seseorang secara kreatif. Buat link personal lewat Discord bot atau langsung, lalu kirim ke doi. Halaman yang terbuka menampilkan animasi amplop, countdown, dan tombol **"gamau"** yang kabur setiap kali didekati.
+**foru.io** adalah aplikasi web interaktif untuk "nembak" seseorang secara kreatif. Buat link personal lewat Discord bot atau langsung, lalu kirim ke doi. Halaman yang terbuka menampilkan animasi amplop, countdown untuk orang yang kamu suka!
 
-Saat doi menjawab **"IYA mau!"**, notifikasi real-time langsung terkirim ke server Discord kamu.
 
 ## Fitur
 
