@@ -2,7 +2,7 @@
 
 <img src="./.github/banner.svg" alt="foru.io banner" width="100%" />
 
-<h3>Web interaktif untuk menyatakan perasaan — dengan cara yang kreatif.</h3>
+<h3>Web interaktif untuk confess dengan cara yang kreatif.</h3>
 
 <p>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff5f8f?style=flat-square" alt="License: MIT" /></a>
