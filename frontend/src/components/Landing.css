@@ -1057,55 +1057,23 @@
     transform: translateY(55%);
   }
 
-  /* Tiga HP berjajar tidak muat, jadi yang samping turun ke bawah sebagai dua kartu utuh */
   .phones {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 1rem;
-    max-width: 400px;
-    margin-inline: auto;
-    perspective: none;
+    gap: 0;
+    zoom: 0.86;
+  }
+
+  /* Sisi dalam tertutup HP tengah, jadi isinya digeser ke luar */
+  .phone-side {
+    margin-inline: -34px;
+    padding-inline: 1.1rem 3.1rem;
+  }
+
+  .phone-side:last-child {
+    padding-inline: 3.1rem 1.1rem;
   }
 
   .phone:not(.phone-side) {
-    grid-area: 1 / 1 / 2 / -1;
-    justify-self: center;
-    zoom: 0.9;
-  }
-
-  .phone-side,
-  .phone-side:last-child {
-    width: auto;
-    height: auto;
-    padding: 1.5rem 0.9rem;
-    border-radius: 24px;
-    transform: none;
-  }
-
-  .phone-side::after {
-    display: none;
-  }
-
-  .phone-side p,
-  .screen-date > p:first-child {
-    font-size: 0.95rem;
-  }
-
-  .screen-envelope img {
-    width: 112px;
-    max-width: 100%;
-    margin-bottom: 0.6rem;
-  }
-
-  .phone .calendar {
-    width: 100%;
-    max-width: 150px;
-    border-radius: 18px;
-  }
-
-  .phone .calendar strong {
-    font-size: 3rem;
+    z-index: 1;
   }
 
   .steps > img {
@@ -1134,5 +1102,30 @@
 @media (max-width: 370px) {
   .nav .btn {
     display: none;
+  }
+}
+
+/* Tiga HP berjajar selebar sekitar 640px, jadi diperkecil sampai semuanya muat di layar */
+@media (max-width: 559px) {
+  .phones {
+    zoom: 0.64;
+  }
+}
+
+@media (max-width: 419px) {
+  .phones {
+    zoom: 0.57;
+  }
+}
+
+@media (max-width: 374px) {
+  .phones {
+    zoom: 0.55;
+  }
+}
+
+@media (max-width: 354px) {
+  .phones {
+    zoom: 0.48;
   }
 }
