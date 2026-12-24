@@ -1,14 +1,14 @@
 {
-  "name": "Gombalan sigma",
+  "name": "foru.io",
   "version": "1.0.0",
-  "description": "Ganggu",
-  "main": "index.html",
+  "private": true,
+  "description": "Aplikasi web interaktif untuk nembak seseorang lewat satu link",
+  "homepage": "https://foru.rafadityas.web.id",
+  "repository": "github:Raditt10/foru.io",
+  "author": "Raditt10",
+  "license": "MIT",
   "scripts": {
-    "start": "serve .",
-    "dev": "serve ."
-  },
-  "dependencies": {
-    "serve": "^14.2.1"
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix frontend run dev"
   }
 }
-

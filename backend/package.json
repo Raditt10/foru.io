@@ -1,14 +1,13 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "API foru.io, bot Discord, dan pengirim kabar webhook",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Raditt10",
+  "license": "MIT",
   "dependencies": {
     "cors": "^2.8.6",
     "discord.js": "^14.25.1",
