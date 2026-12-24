@@ -1057,17 +1057,55 @@
     transform: translateY(55%);
   }
 
+  /* Tiga HP berjajar tidak muat, jadi yang samping turun ke bawah sebagai dua kartu utuh */
   .phones {
-    gap: 0;
-    zoom: 0.86;
-  }
-
-  .phone-side {
-    margin-inline: -34px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1rem;
+    max-width: 400px;
+    margin-inline: auto;
+    perspective: none;
   }
 
   .phone:not(.phone-side) {
-    z-index: 1;
+    grid-area: 1 / 1 / 2 / -1;
+    justify-self: center;
+    zoom: 0.9;
+  }
+
+  .phone-side,
+  .phone-side:last-child {
+    width: auto;
+    height: auto;
+    padding: 1.5rem 0.9rem;
+    border-radius: 24px;
+    transform: none;
+  }
+
+  .phone-side::after {
+    display: none;
+  }
+
+  .phone-side p,
+  .screen-date > p:first-child {
+    font-size: 0.95rem;
+  }
+
+  .screen-envelope img {
+    width: 112px;
+    max-width: 100%;
+    margin-bottom: 0.6rem;
+  }
+
+  .phone .calendar {
+    width: 100%;
+    max-width: 150px;
+    border-radius: 18px;
+  }
+
+  .phone .calendar strong {
+    font-size: 3rem;
   }
 
   .steps > img {
