@@ -148,11 +148,11 @@
   transform: translateZ(calc(var(--z) * var(--depth) * 1.6px));
 }
 
-.envelope-back:nth-child(5) {
+.envelope-back:nth-child(3) {
   background: #d3a25c;
 }
 
-.envelope-back:nth-child(9) {
+.envelope-back:nth-child(5) {
   background: linear-gradient(#4a0820, #6a0e30);
 }
 
@@ -256,6 +256,11 @@
   text-align: center;
 }
 
+/* Selama amplop tertutup suratnya tidak terlihat dari sudut mana pun, jadi tidak perlu ikut digambar */
+.envelope-tilt:not([data-flat]) .envelope-paper {
+  visibility: hidden;
+}
+
 .envelope-paper h2 {
   margin: 0 0 0.6rem;
   color: var(--pink-deep);
@@ -344,12 +349,12 @@
 }
 
 /* Cincin emas sikat: pantulannya berputar mengikuti arah cahaya */
-.envelope-pin i:nth-child(5) {
+.envelope-pin i:nth-child(3) {
   background: conic-gradient(from calc(var(--light) * 2deg), #a87a3c, #fbecc6, #b98a46, #8a622b, #f4dda6, #b98a46, #fff3d6, #94692f, #e3bd7c, #a87a3c);
 }
 
 /* Permukaan tengah yang cembung */
-.envelope-pin i:nth-child(6) {
+.envelope-pin i:nth-child(4) {
   inset: 7px;
   background: radial-gradient(circle at calc(38% + var(--light) * 0.35%) 28%, #fffaf0, #f3d9a4 26%, #c9964f 66%, #8f6530);
   box-shadow:

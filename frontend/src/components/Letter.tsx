@@ -189,9 +189,10 @@ function Letter({ targetName, lang, message, question }: LetterProps) {
               {...(!isEnvelopeOpened && spin.handlers)}
             >
               <div className="envelope-tilt" ref={tiltRef}>
-              {/* Tumpukan lapisan tipis ini yang membentuk ketebalan amplop */}
-              {Array.from({ length: 9 }, (_, i) => (
-                <div key={i} className="envelope-back" style={{ '--z': i - 4 } as CSSProperties} />
+              {/* Tumpukan lapisan tipis ini yang membentuk ketebalan amplop. Tiap lapisan 3D mahal digambar,
+                  jadi hanya tepi luar dan pengapit lapisan emas (z 0) yang dipasang */}
+              {[-4, -1, 0, 1, 4].map(z => (
+                <div key={z} className="envelope-back" style={{ '--z': z } as CSSProperties} />
               ))}
 
               <div className="envelope-address" aria-hidden="true">
@@ -264,7 +265,7 @@ function Letter({ targetName, lang, message, question }: LetterProps) {
               <div className="envelope-gloss" />
 
               <button type="button" className="envelope-pin" ref={sealRef} aria-label={t.openEnvelope}>
-                {Array.from({ length: 6 }, (_, i) => <i key={i} style={{ '--z': i } as CSSProperties} />)}
+                {[0, 3, 4, 5].map(z => <i key={z} style={{ '--z': z } as CSSProperties} />)}
               </button>
               </div>
             </div>
