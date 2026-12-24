@@ -2,8 +2,6 @@
 
 <img src="./.github/banner.jpg" alt="foru.io: Nembak doi, cukup satu link" width="100%" />
 
-<br /><br />
-
 <p>
   <a href="https://github.com/Raditt10/foru.io/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Raditt10/foru.io/ci.yml?branch=main&style=flat-square&label=CI" alt="Status CI" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-b3124a?style=flat-square" alt="Lisensi MIT" /></a>
