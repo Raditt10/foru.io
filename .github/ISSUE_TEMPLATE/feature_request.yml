@@ -1,0 +1,15 @@
+name: Usul fitur
+description: Punya ide untuk foru.io?
+labels: [enhancement]
+body:
+  - type: textarea
+    id: ide
+    attributes:
+      label: Apa idenya?
+    validations:
+      required: true
+  - type: textarea
+    id: alasan
+    attributes:
+      label: Kenapa ini berguna?
+      description: Ceritakan situasi saat kamu membutuhkannya.

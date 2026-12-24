@@ -1,0 +1,39 @@
+name: Lapor bug
+description: Ada yang tidak berjalan seperti seharusnya
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Jangan menempelkan token bot atau URL webhook. Issue ini bisa dibaca siapa pun.
+  - type: textarea
+    id: masalah
+    attributes:
+      label: Apa yang terjadi?
+      description: Tulis juga apa yang seharusnya terjadi. Tangkapan layar sangat membantu.
+    validations:
+      required: true
+  - type: textarea
+    id: langkah
+    attributes:
+      label: Bagaimana cara mengulanginya?
+      placeholder: |
+        1. Buka halaman ...
+        2. Klik ...
+    validations:
+      required: true
+  - type: dropdown
+    id: lokasi
+    attributes:
+      label: Terjadi di mana?
+      options:
+        - Situs foru.rafadityas.web.id
+        - Dipasang sendiri dengan Docker
+        - Dipasang sendiri tanpa Docker
+        - Bot atau webhook Discord
+    validations:
+      required: true
+  - type: input
+    id: perangkat
+    attributes:
+      label: Perangkat dan browser
+      placeholder: Misalnya Android 15, Chrome
