@@ -46,6 +46,23 @@ const Landing = () => {
         return () => clearTimeout(timer);
     }, [typedName]);
 
+    // Tiap .enter tersembunyi (lihat Landing.css) sampai pertama kali terlihat, lalu animasi masuknya diputar.
+    // Yang terlihat bersamaan diberi urutan --i supaya munculnya bergantian, dibatasi agar tidak antre lama
+    useEffect(() => {
+        const observer = new IntersectionObserver(entries => {
+            entries
+                .filter(({ isIntersecting, target }) => isIntersecting || target.closest('.hero'))
+                .forEach(({ target }, i) => {
+                    const el = target as HTMLElement;
+                    el.style.setProperty('--i', `${Math.min(i, 5)}`);
+                    el.dataset.seen = '';
+                    observer.unobserve(el);
+                });
+        }, { rootMargin: '0px 0px -12%' });
+        document.querySelectorAll('.enter').forEach(el => observer.observe(el));
+        return () => observer.disconnect();
+    }, []);
+
     const t = LANDING_TEXT[lang];
     const letter = LETTER_TEXT[lang];
     const formatDate = (options: Intl.DateTimeFormatOptions) => now.toLocaleDateString(LOCALE[lang], options);
@@ -101,13 +118,13 @@ const Landing = () => {
 
             <main>
                 <section className="hero">
-                    <div className="headline">
+                    <div className="headline enter">
                         <h1>{t.hero[0]} <span>{t.hero[1]}</span></h1>
                         <Heart /><Heart /><Heart /><Heart />
                     </div>
-                    <p className="lead">{t.lead}</p>
+                    <p className="lead enter">{t.lead}</p>
 
-                    <form onSubmit={makeLink}>
+                    <form className="enter" onSubmit={makeLink}>
                         <div className="switch letter-switch" role="group" aria-label={t.letterText}>
                             <button type="button" aria-pressed={!isCustom} onClick={() => { setIsCustom(false); setNote(null); }}>{t.defaultText}</button>
                             <button type="button" aria-pressed={isCustom} onClick={() => { setIsCustom(true); setNote(null); }}>{t.customText}</button>
@@ -162,12 +179,12 @@ const Landing = () => {
                             <button type="button" className="btn btn-ink" onClick={copyLink}>{t.copy}</button>
                         </div>
                     )}
-                    <p className="note">
+                    <p className="note enter">
                         <span role="status">{note ? t.notes[note] : t.free}</span>
                         {note && <> <a href={link} target="_blank">{t.preview}</a></>}
                     </p>
 
-                    <div className={`phones${typedName && !shownName ? ' loading' : ''}`} role="img" aria-label={t.phones}>
+                    <div className={`phones enter${typedName && !shownName ? ' loading' : ''}`} role="img" aria-label={t.phones}>
                         <div className="phone phone-side screen-envelope">
                             <img src="/envelope.svg" alt="" width="170" />
                             <p><span className="named">{letter.special(doi)}</span></p>
@@ -208,20 +225,20 @@ const Landing = () => {
                 </section>
 
                 <section className="steps" id="cara-pakai">
-                    <h2>{t.stepsTitle[0]} <span>{t.stepsTitle[1]}</span></h2>
-                    <img src="/envelope.svg" alt="" width="250" />
+                    <h2 className="enter">{t.stepsTitle[0]} <span>{t.stepsTitle[1]}</span></h2>
+                    <div className="tucked enter"><img src="/envelope.svg" alt="" width="250" /></div>
                     <ol>
-                        <li>
+                        <li className="enter">
                             <h3>{t.steps[0][0]}</h3>
                             <p>{t.steps[0][1]}</p>
                             <span className="chip chip-input" aria-hidden="true">{doi}</span>
                         </li>
-                        <li>
+                        <li className="enter">
                             <h3>{t.steps[1][0]}</h3>
                             <p>{t.steps[1][1]}</p>
                             <span className="chip chip-chat" aria-hidden="true">{window.location.host}/?target={doi}</span>
                         </li>
-                        <li>
+                        <li className="enter">
                             <h3>{t.steps[2][0]}</h3>
                             <p>{t.steps[2][1]}</p>
                             <span className="chip chip-yes" aria-hidden="true">{letter.yes}</span>
@@ -230,24 +247,24 @@ const Landing = () => {
                 </section>
 
                 <section className="inside" id="isi-surat">
-                    <h2>{t.insideTitle[0]} <span>{t.insideTitle[1]}</span></h2>
+                    <h2 className="enter">{t.insideTitle[0]} <span>{t.insideTitle[1]}</span></h2>
 
                     <article className="panel panel-wide">
-                        <div>
+                        <div className="enter">
                             <h3>{t.runaway[0]} <em>{t.runaway[1]}</em></h3>
                             <p>{t.runawayText}</p>
                             <a className="btn btn-pink" href={link} target="_blank">{t.tryIt}</a>
                         </div>
-                        <div className="chase" aria-hidden="true">
+                        <div className="chase enter" aria-hidden="true">
                             {[0, 1, 2, 5].map(i => <span key={i}>{letter.noLabels[i]}</span>)}
                             <svg viewBox="0 0 24 24" width="34"><path d="M5 2.5v17.2l4.6-4.3 2.9 6.3 3-1.4-2.9-6.2h6.2z" fill="#2a1520" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" /></svg>
                         </div>
                     </article>
 
                     <article className="panel">
-                        <h3>{t.sealed[0]} <em>{t.sealed[1]}</em></h3>
-                        <p>{t.sealedText}</p>
-                        <svg className="open-envelope" viewBox="0 0 320 230" aria-hidden="true">
+                        <h3 className="enter">{t.sealed[0]} <em>{t.sealed[1]}</em></h3>
+                        <p className="enter">{t.sealedText}</p>
+                        <svg className="open-envelope enter" viewBox="0 0 320 230" aria-hidden="true">
                             <defs>
                                 <linearGradient id="openPocket" x2="0" y2="1"><stop stopColor="#8a1742" /><stop offset="1" stopColor="#6a0e30" /></linearGradient>
                                 <pattern id="openLiner" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -255,22 +272,26 @@ const Landing = () => {
                                     <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z" fill="#c98f4a" transform="translate(13 13) scale(0.2)" />
                                 </pattern>
                             </defs>
-                            <path fill="#7d133a" d="M20 122C76 80 128 8 160 8s84 72 140 114z" />
-                            <path fill="#fff3ea" d="M33 122C86 80 132 16 160 16s74 64 127 106z" />
-                            <path fill="url(#openLiner)" stroke="#d3a25c" strokeWidth="1.5" d="M33 122C86 80 132 16 160 16s74 64 127 106z" />
-                            <path fill="#4a0820" d="M20 120h280v110H20z" />
-                            <rect x="52" y="44" width="216" height="190" rx="14" fill="#fff" />
-                            <text x="160" y="86" textAnchor="middle" fontSize="21" fontWeight="700" fill="#b3124a">{letter.greeting(doi.length > 12 ? `${doi.slice(0, 12)}…` : doi)}</text>
-                            <path d="M92 108h136M108 124h104" stroke="#ffd9e8" strokeWidth="7" strokeLinecap="round" />
+                            <g className="back">
+                                <path fill="#7d133a" d="M20 122C76 80 128 8 160 8s84 72 140 114z" />
+                                <path fill="#fff3ea" d="M33 122C86 80 132 16 160 16s74 64 127 106z" />
+                                <path fill="url(#openLiner)" stroke="#d3a25c" strokeWidth="1.5" d="M33 122C86 80 132 16 160 16s74 64 127 106z" />
+                                <path fill="#4a0820" d="M20 120h280v110H20z" />
+                            </g>
+                            <g className="sheet">
+                                <rect x="52" y="44" width="216" height="190" rx="14" fill="#fff" />
+                                <text x="160" y="86" textAnchor="middle" fontSize="21" fontWeight="700" fill="#b3124a">{letter.greeting(doi.length > 12 ? `${doi.slice(0, 12)}…` : doi)}</text>
+                                <path d="M92 108h136M108 124h104" stroke="#ffd9e8" strokeWidth="7" strokeLinecap="round" />
+                            </g>
                             <path fill="#2e0312" opacity=".16" d="M20 116 160 214 300 116v114H20z" />
                             <path fill="url(#openPocket)" d="M20 122 160 220 300 122v108H20z" />
                         </svg>
                     </article>
 
                     <article className="panel">
-                        <h3>{t.party[0]} <em>{t.party[1]}</em></h3>
-                        <p>{t.partyText}</p>
-                        <div className="party" aria-hidden="true">
+                        <h3 className="enter">{t.party[0]} <em>{t.party[1]}</em></h3>
+                        <p className="enter">{t.partyText}</p>
+                        <div className="party enter" aria-hidden="true">
                             {Array.from({ length: 16 }, (_, i) => <i key={i} />)}
                             <div className="calendar">
                                 <b>{formatDate({ month: 'long' })}</b>
@@ -282,9 +303,9 @@ const Landing = () => {
                 </section>
 
                 <section className="discord" id="discord">
-                    <img src="/discord.svg" alt="" />
+                    <div className="card-edge"><div className="tucked enter"><img src="/discord.svg" alt="" /></div></div>
                     <div className="discord-card">
-                        <div>
+                        <div className="enter">
                             <h2>{t.discordTitle[0]} <span>{t.discordTitle[1]}</span></h2>
                             <p>
                                 {t.discordText[0]} <code>!tembak</code> {t.discordText[1]} <code>!gombal</code> {t.discordText[2]}
@@ -294,15 +315,15 @@ const Landing = () => {
                         </div>
                         {/* Balasan bot memang selalu berbahasa Indonesia, jadi tidak diterjemahkan */}
                         <div className="chat" aria-hidden="true">
-                            <div className="message">
+                            <div className="message enter">
                                 <span className="avatar">{t.you[0].toUpperCase()}</span>
                                 <p><b>{t.you}</b>!tembak {doi}</p>
                             </div>
-                            <div className="message">
+                            <div className="message enter">
                                 <img src="/logo.svg" alt="" width="38" height="38" />
                                 <p><b>foru.io <small>BOT</small></b>Link gombalan spesial buat <strong>{doi}</strong> udah siap nih!</p>
                             </div>
-                            <div className="message">
+                            <div className="message enter">
                                 <img src="/logo.svg" alt="" width="38" height="38" />
                                 <p><b>foru.io <small>BOT</small></b><strong>Misi Berhasil!</strong> Target <strong>{doi}</strong> akhirnya bilang YES setelah <strong>4</strong> kali nolak!</p>
                             </div>
@@ -312,9 +333,10 @@ const Landing = () => {
 
                 <section className="faq" id="faq">
                     <Heart className="faq-heart" />
-                    <h2>{t.faqTitle[0]} <span>{t.faqTitle[1]}</span></h2>
-                    {t.faqs.map(([q, a]) => (
-                        <details key={q}>
+                    <h2 className="enter">{t.faqTitle[0]} <span>{t.faqTitle[1]}</span></h2>
+                    {/* Key-nya indeks: kalau pakai teks, ganti bahasa membuat elemen baru yang tidak diamati */}
+                    {t.faqs.map(([q, a], i) => (
+                        <details className="enter" key={i}>
                             <summary>{q}</summary>
                             <p>{a}</p>
                         </details>
@@ -322,9 +344,9 @@ const Landing = () => {
                 </section>
 
                 <section className="closing">
-                    <h2>{t.closing[0]} <span>{t.closing[1]}</span></h2>
-                    <a className="btn" href="#nama">{t.closingButton}</a>
-                    <div className="peek" aria-hidden="true">
+                    <h2 className="enter">{t.closing[0]} <span>{t.closing[1]}</span></h2>
+                    <a className="btn enter" href="#nama">{t.closingButton}</a>
+                    <div className="peek enter" aria-hidden="true">
                         {['#ffc2d9', '#fff', '#ffa9c6'].map(fill => (
                             <svg key={fill} viewBox="0 0 32 30"><HeartFace fill={fill} /></svg>
                         ))}

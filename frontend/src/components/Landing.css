@@ -1,5 +1,6 @@
 .landing {
-  background: linear-gradient(#ffe6f0, #fff 30rem);
+  /* Gradiennya hanya setinggi 30rem, karena warna polos di bawahnya jauh lebih murah digambar */
+  background: linear-gradient(#ffe6f0, #fff) 0 0 / 100% 30rem no-repeat #fff;
   overflow: clip;
 }
 
@@ -331,7 +332,6 @@
   align-items: flex-end;
   gap: 24px;
   margin-top: clamp(2.5rem, 5vw, 4rem);
-  perspective: 1300px;
 }
 
 .phone {
@@ -351,6 +351,10 @@
     0 40px 70px -24px rgba(110, 10, 60, 0.55);
   overflow: hidden;
   overflow-wrap: anywhere;
+}
+
+.phone:not(.phone-side) {
+  z-index: 1;
 }
 
 .phone p {
@@ -389,11 +393,12 @@
   border: 0;
   border-radius: 28px;
   box-shadow: 0 34px 60px -22px rgba(140, 20, 90, 0.5);
-  transform: rotateY(-26deg);
+  /* Miring 2D, bukan rotateY: elemen 3D digambar ulang di tiap bingkai scroll */
+  transform: scaleX(0.81) skewY(-4deg);
 }
 
 .phone-side:last-child {
-  transform: rotateY(26deg);
+  transform: scaleX(0.81) skewY(4deg);
 }
 
 .screen-envelope {
@@ -484,18 +489,6 @@
   font-size: 0.85rem;
 }
 
-@keyframes rise {
-  from { opacity: 0; translate: 0 48px; }
-}
-
-.phone {
-  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-}
-
-.phone-side {
-  animation-delay: 0.14s;
-}
-
 /* Skeleton selama nama diketik. Teksnya tetap ada tapi transparan, jadi tiap
    batang selebar baris aslinya dan tata letak tidak bergeser saat nama muncul */
 .named {
@@ -526,11 +519,16 @@
   background: linear-gradient(var(--blush), #fff);
 }
 
-/* Amplop mengintip dari balik kartu ketiga */
-.steps > img {
+/* Gambar yang mengintip dari balik kartu. Yang dianimasikan pembungkusnya, karena filter di elemen
+   yang bergerak dihitung ulang di tiap bingkai */
+.tucked {
   position: absolute;
   top: 0;
   right: max(2.5rem, calc((100% - 1080px) / 2 + 3.5rem));
+}
+
+.tucked img {
+  display: block;
   height: auto;
   rotate: 7deg;
   filter: drop-shadow(0 20px 20px rgba(140, 20, 70, 0.25));
@@ -682,12 +680,20 @@
   position: absolute;
   left: 62%;
   top: 46%;
+  overflow: visible;
+}
+
+.chase path {
   filter: drop-shadow(0 5px 6px rgba(42, 21, 32, 0.3));
 }
 
 .open-envelope {
   width: min(100%, 370px);
   margin: auto auto calc(-1 * clamp(1.6rem, 3.4vw, 2.6rem));
+  overflow: visible;
+}
+
+.open-envelope .back {
   filter: drop-shadow(0 -6px 20px rgba(140, 20, 70, 0.18));
 }
 
@@ -741,14 +747,23 @@
   padding-block: calc(var(--logo) * 0.46) 0;
 }
 
-/* Logo mengintip dari balik kartu, sama seperti amplop di bagian cara pakai */
-.discord > img {
+/* Logonya dipotong di tepi atas kartu, bukan ditutupi kartunya. Kalau ditutupi, kartu sebesar itu
+   harus menjadi lapisan sendiri selama logonya bergerak */
+.card-edge {
   position: absolute;
-  top: calc(var(--logo) * -0.42);
-  right: max(2.5rem, calc((100% - 1080px) / 2 + 3.5rem));
+  inset: calc(var(--logo) * -0.6) 0 auto;
+  height: calc(var(--logo) * 1.06);
+  overflow: clip;
+}
+
+.discord .tucked {
+  top: calc(var(--logo) * 0.18);
+  /* Selalu 3.5rem dari sisi kartu, supaya bayangannya tidak terpotong di sudut kartu yang membulat */
+  right: calc(max(1.25rem, (100% - 1080px) / 2) + 3.5rem);
+}
+
+.discord .tucked img {
   width: var(--logo);
-  rotate: 7deg;
-  filter: drop-shadow(0 20px 20px rgba(140, 20, 70, 0.25));
 }
 
 .discord-card {
@@ -950,8 +965,9 @@
   rotate: 12deg;
 }
 
-.peek svg:hover {
-  animation: hop 0.5s ease;
+/* peek dan fade ikut disebut supaya tidak terulang saat kursor pergi */
+.peek[data-seen] svg:hover {
+  animation: peek 0.6s backwards, fade 0.1s backwards, hop 0.5s ease;
 }
 
 @keyframes hop {
@@ -964,6 +980,7 @@
 .footer {
   --cloud: #ffe3ee;
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;
   gap: 2.5rem;
@@ -1030,6 +1047,97 @@
   vertical-align: -1px;
 }
 
+/* ---------- Animasi masuk ---------- */
+
+@keyframes rise {
+  from { translate: var(--from, 0 28px); }
+}
+
+/* Keluar dari balik kartu, saku amplop, atau awan yang menutupinya */
+@keyframes peek {
+  from { translate: 0 120%; }
+}
+
+/* Lebih singkat dari gerakannya, supaya kartu cepat padat dan yang di belakangnya tidak tembus */
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+/* Digambar paling akhir. Kalau tidak, browser memisahkan seluruh section sesudahnya menjadi lapisan sendiri
+   selama animasi berjalan. :where supaya yang sudah absolute tetap absolute */
+:where(.enter) {
+  position: relative;
+  z-index: 1;
+}
+
+/* .enter disembunyikan sampai terlihat di layar, lalu Landing.tsx memberinya data-seen dan urutan --i.
+   Yang sedang difokus keyboard selalu tampil. Amplop juga tampil, hanya suratnya yang menyusul */
+@media (prefers-reduced-motion: no-preference) {
+  .enter:not([data-seen], :focus-within, .open-envelope),
+  .open-envelope:not([data-seen]) .sheet {
+    opacity: 0;
+  }
+
+  /* Menunggu di balik kartunya, jadi selalu terpicu setelah kartu itu */
+  .steps .tucked:not([data-seen]) {
+    translate: 0 120%;
+  }
+}
+
+.enter[data-seen],
+.phones[data-seen] > *,
+.chase[data-seen] > *,
+.open-envelope[data-seen] .sheet,
+.party[data-seen] > *,
+.peek[data-seen] svg {
+  animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, fade 0.2s backwards;
+  animation-delay: calc(var(--i) * 70ms + var(--wait, 0s));
+}
+
+.tucked[data-seen],
+.open-envelope[data-seen] .sheet,
+.peek[data-seen] svg {
+  animation-name: peek, fade;
+  animation-duration: 0.6s, 0.1s;
+}
+
+/* Wadahnya diam, hanya isinya yang bergerak. Animasi di dalam animasi butuh gambar sementara tambahan tiap bingkai */
+.phones[data-seen],
+.chase[data-seen],
+.open-envelope[data-seen],
+.party[data-seen],
+.peek[data-seen] {
+  animation: none;
+}
+
+/* --wait: jeda tambahan setelah induknya mulai */
+.phone-side { --wait: 0.2s; --from: 140px 0; }
+.phone-side:last-child { --from: -140px 0; }
+
+/* Menunggu kartu ketiga padat dulu, supaya tidak tembus pandang */
+.steps .tucked { --wait: 0.3s; }
+.discord .tucked { --wait: 0.15s; }
+
+.chase span { --from: -56px 44px; }
+.chase span:nth-child(1) { --wait: 0.1s; }
+.chase span:nth-child(2) { --wait: 0.22s; }
+.chase span:nth-child(3) { --wait: 0.34s; }
+.chase span:nth-child(4) { --wait: 0.46s; }
+.chase svg { --wait: 0.38s; --from: -110px 86px; }
+
+.sheet { --wait: 0.25s; }
+
+/* Confetti menyebar dari balik kalender */
+.party .calendar { --wait: 0.1s; }
+.party i { --wait: 0.28s; --from: calc((47 - var(--x)) * 3.5px) calc((50 - var(--y)) * 2px); }
+
+.message:nth-child(1) { --wait: 0.1s; }
+.message:nth-child(2) { --wait: 0.35s; }
+.message:nth-child(3) { --wait: 0.6s; }
+
+.peek svg { --wait: 0.2s; }
+.peek svg:nth-child(2) { --wait: 0s; }
+
 /* ---------- Layar kecil ---------- */
 
 @media (max-width: 1020px) {
@@ -1072,11 +1180,7 @@
     padding-inline: 3.1rem 1.1rem;
   }
 
-  .phone:not(.phone-side) {
-    z-index: 1;
-  }
-
-  .steps > img {
+  .steps .tucked {
     display: none;
   }
 
