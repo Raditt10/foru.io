@@ -5,6 +5,9 @@ services:
       dockerfile: Dockerfile
     container_name: foru-backend
     restart: always
+    env_file:
+      - path: ./backend/.env
+        required: false
     environment:
       - PORT=5000
     networks:
@@ -17,7 +20,7 @@ services:
     container_name: foru-frontend
     restart: always
     ports:
-      - "3000:80"
+      - "4001:80"
     depends_on:
       - backend
     networks:
