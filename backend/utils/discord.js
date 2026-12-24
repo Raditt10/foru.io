@@ -3,7 +3,7 @@ const fetch = require('node-fetch') || global.fetch;
 async function sendDiscordNotification(data) {
     const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
     
-    if (!webhookUrl || webhookUrl === 'YOUR_DISCORD_WEBHOOK_URL') {
+    if (!webhookUrl || webhookUrl === 'webhook_url_here') {
         console.log('Discord Webhook URL not configured. Skipping notification.');
         return;
     }

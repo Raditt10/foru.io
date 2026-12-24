@@ -3,7 +3,7 @@ const { Client, GatewayIntentBits } = require('discord.js');
 function initializeDiscordBot() {
     const token = process.env.DISCORD_BOT_TOKEN;
     
-    if (!token || token === 'YOUR_DISCORD_BOT_TOKEN') {
+    if (!token || token === 'bot_token_here') {
         console.log('Discord Bot Token not configured. Bot features disabled.');
         return null;
     }
