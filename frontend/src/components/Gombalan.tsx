@@ -1,30 +1,36 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import confetti from 'canvas-confetti';
 import gsap from 'gsap';
+import { LOCALE, type Lang } from '../lang';
+import { LETTER_TEXT } from './Letter.text';
 
-const noMessages = [
-    {
-        text: "Itu salah klik kan? Iya kann??",
-        image: "https://i.pinimg.com/736x/1e/7c/6f/1e7c6ff7a0c26f7eaefbce683656193d.jpg"
-    },
-    {
-        text: "Beneran mau no? Yakin banget?",
-        image: "https://i.pinimg.com/736x/90/73/a9/9073a9359bff531cd830ae7384752934.jpg"
-    },
-    {
-        text: "Oke oke... ini terakhir lho! Oke kalo masih no juga, aku anggap kamu emang gatau cara klik mau :(",
-        image: "https://i.pinimg.com/736x/a6/43/f5/a643f5a40db387585b56bc767b66fddb.jpg"
-    },
+const NO_IMAGES = [
+    'https://i.pinimg.com/736x/1e/7c/6f/1e7c6ff7a0c26f7eaefbce683656193d.jpg',
+    'https://i.pinimg.com/736x/90/73/a9/9073a9359bff531cd830ae7384752934.jpg',
+    'https://i.pinimg.com/736x/a6/43/f5/a643f5a40db387585b56bc767b66fddb.jpg',
 ];
+
+const FIRST_IMAGE = 'https://i.pinimg.com/736x/e4/72/4d/e4724dc43d60d24fa01eda5d6614715a.jpg';
+const ACCEPTED_IMAGE = 'https://media.tenor.com/gUiu1zyxfzYAAAAi/good-night-kiss-kiss.gif';
+const COUPLE_IMAGE = 'https://media1.tenor.com/m/b_rlhykPQ4AAAAAC/love.gif';
+const DATE_IMAGE = 'https://media1.tenor.com/m/HZA1YV1NQkwAAAAC/happy-dance-panda.gif';
+
+const preload = (urls: string[]) => urls.forEach(url => { new Image().src = url; });
+
+// Dimuat sejak amplop tampil, jadi gambarnya sudah siap saat pertanyaan muncul
+preload([FIRST_IMAGE, ...NO_IMAGES, ACCEPTED_IMAGE]);
 
 const RUN_AFTER = 3;
 
 interface GombalanProps {
-    targetName: string | null;
+    targetName: string;
+    lang: Lang;
+    question: string;
     onSuccess: (noCount: number) => void;
 }
 
-const Gombalan: React.FC<GombalanProps> = ({ targetName, onSuccess }) => {
+const Gombalan: React.FC<GombalanProps> = ({ targetName, lang, question, onSuccess }) => {
+    const t = LETTER_TEXT[lang];
     const [noCount, setNoCount] = useState(0);
     const [isAccepted, setIsAccepted] = useState(false);
     const [cardFading, setCardFading] = useState(false);
@@ -44,52 +50,20 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, onSuccess }) => {
 
     const isMobile = typeof window !== 'undefined' && (window.innerWidth <= 768 || window.matchMedia('(pointer: coarse)').matches);
 
-    // Preload reaction images to eliminate image decode freezes
-    useEffect(() => {
-        const urlsToPreload = [
-            'https://i.pinimg.com/736x/e4/72/4d/e4724dc43d60d24fa01eda5d6614715a.jpg',
-            'https://i.pinimg.com/736x/1e/7c/6f/1e7c6ff7a0c26f7eaefbce683656193d.jpg',
-            'https://i.pinimg.com/736x/90/73/a9/9073a9359bff531cd830ae7384752934.jpg',
-            'https://i.pinimg.com/736x/a6/43/f5/a643f5a40db387585b56bc767b66fddb.jpg',
-            'https://media.tenor.com/gUiu1zyxfzYAAAAi/good-night-kiss-kiss.gif'
-        ];
-        urlsToPreload.forEach(url => {
-            const img = new Image();
-            img.src = url;
-        });
-    }, []);
-
     /* ─── Text helpers ─── */
     const getTitleText = () => {
-        if (isAccepted) return 'HOREE KAMU NERIMA AKU!!';
-        if (noCount > 0 && noCount <= noMessages.length) return noMessages[noCount - 1].text;
-        if (noCount > noMessages.length) {
-            const runTexts = [
-                'Masih yakin pilih NO terus?',
-                'Aku tetep nunggu jawaban IYA kamu kok!',
-                'Udah ah,, mending klik YES aja!!',
-                'Serius deh, YES itu enak lho!!',
-            ];
-            return runTexts[Math.min(noCount - noMessages.length - 1, runTexts.length - 1)];
-        }
-        return targetName
-            ? `${targetName}, Kamu mau ngga jadi Pacarku?`
-            : 'Kamu mau ngga jadi Pacarku?';
+        if (isAccepted) return t.accepted;
+        if (noCount === 0) return `${targetName}, ${question}`;
+        if (noCount <= t.noReplies.length) return t.noReplies[noCount - 1];
+        return t.runTexts[Math.min(noCount - t.noReplies.length - 1, t.runTexts.length - 1)];
     };
 
-    const getNoLabel = () => {
-        if (noCount === 0) return 'gamau';
-        if (noCount === 1) return 'gamau ihh';
-        if (noCount === 2) return 'pokoknya gamau';
-        const runLabels = ['beneran gamau!!', 'gamau titik!', 'GAMAU DONG!!', 'udah deh gamau', 'hahaha gamau!!'];
-        return runLabels[Math.min(noCount - RUN_AFTER, runLabels.length - 1)];
-    };
+    const getNoLabel = () => t.noLabels[Math.min(noCount, t.noLabels.length - 1)];
 
     const getImageSrc = () => {
-        if (isAccepted) return 'https://media.tenor.com/gUiu1zyxfzYAAAAi/good-night-kiss-kiss.gif';
-        if (noCount > 0 && noCount <= noMessages.length) return noMessages[noCount - 1].image;
-        if (noCount > noMessages.length) return noMessages[noMessages.length - 1].image;
-        return 'https://i.pinimg.com/736x/e4/72/4d/e4724dc43d60d24fa01eda5d6614715a.jpg';
+        if (isAccepted) return ACCEPTED_IMAGE;
+        if (noCount === 0) return FIRST_IMAGE;
+        return NO_IMAGES[Math.min(noCount, NO_IMAGES.length) - 1];
     };
 
     // Yes button grows, No button shrinks
@@ -139,6 +113,7 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, onSuccess }) => {
     /* ─── Yes handler ─── */
     const handleYesClick = () => {
         setIsAccepted(true);
+        preload([COUPLE_IMAGE, DATE_IMAGE]);
         onSuccess(noCount);
         crossfadeToAcceptSong();
 
@@ -174,7 +149,7 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, onSuccess }) => {
                     setCardFading(true);
                     setTimeout(() => {
                         const today = new Date();
-                        setJadianDate(today.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+                        setJadianDate(today.toLocaleDateString(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
                         setCardFading(false);
                         setShowDateCard(true);
                         confetti({
@@ -264,13 +239,6 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, onSuccess }) => {
         return () => btn.removeEventListener('touchstart', onTouchStart);
     }, [isRunning, isMobile, runAway]);
 
-    useEffect(() => {
-        if (!isRunning) {
-            offsetRef.current = { x: 0, y: 0 };
-            setNoBtnOffset({ x: 0, y: 0 });
-        }
-    }, [isRunning]);
-
     // Entrance animation — clean and snappy
     useEffect(() => {
         if (!containerRef.current) return;
@@ -312,50 +280,48 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, onSuccess }) => {
             {showDateCard ? (
                 /* ── TANGGAL JADIAN ── */
                 <>
-                    <div style={{ fontSize: '1.6rem', fontWeight: 900, marginBottom: '8px', animation: 'heartbeat 1.4s infinite', color: '#ff4d79' }}>
-                        {targetName ? targetName : 'Kamu'}
+                    <div style={{ fontSize: '1.6rem', fontWeight: 700, marginBottom: '8px', color: 'var(--pink)' }}>
+                        {targetName}
                     </div>
                     <h1 className="title" style={{ fontSize: isMobile ? '1.25rem' : '1.5rem', marginBottom: '8px', lineHeight: '1.4' }}>
-                        TANGGAL JADIAN KITA!!
+                        {t.dateTitle}
                     </h1>
                     <p style={{
-                        color: '#ff1a53', fontWeight: 900, fontSize: isMobile ? '1.05rem' : '1.2rem',
-                        margin: '0 0 14px', textShadow: '0 2px 8px rgba(255,26,83,0.25)',
+                        color: 'var(--pink-deep)', fontWeight: 700, fontSize: isMobile ? '1.05rem' : '1.2rem',
+                        margin: '0 0 14px',
                     }}>
                         {jadianDate}
                     </p>
                     <img
-                        src="https://media1.tenor.com/m/HZA1YV1NQkwAAAAC/happy-dance-panda.gif"
+                        src={DATE_IMAGE}
                         alt="celebration"
                         loading="eager"
                         decoding="async"
-                        style={{ maxWidth: '100%', maxHeight: '180px', borderRadius: '16px', objectFit: 'cover', marginBottom: '12px' }}
                     />
-                    <p style={{ color: '#ff758c', fontSize: '0.98rem', fontWeight: 'bold', margin: '0 0 4px' }}>
-                        Happy anniversary setiap hari!
+                    <p style={{ color: 'var(--pink)', fontSize: '0.98rem', fontWeight: 'bold', margin: '0 0 4px' }}>
+                        {t.anniversary}
                     </p>
-                    <p style={{ color: '#ffb3c6', fontSize: '0.82rem', margin: 0 }}>
-                        semoga kita selalu bahagia ya
+                    <p style={{ color: 'var(--ink-soft)', fontSize: '0.82rem', margin: 0 }}>
+                        {t.wish}
                     </p>
                 </>
             ) : isOfficiallyCouple ? (
                 /* ── RESMI PACARAN ── */
                 <>
-                    <div style={{ fontSize: '1.6rem', fontWeight: 900, marginBottom: '8px', animation: 'heartbeat 1.2s infinite', color: '#ff4d79' }}>
-                        {targetName ? targetName : 'Kamu'}
+                    <div style={{ fontSize: '1.6rem', fontWeight: 700, marginBottom: '8px', color: 'var(--pink)' }}>
+                        {targetName}
                     </div>
                     <h1 className="title" style={{ fontSize: isMobile ? '1.15rem' : '1.45rem', marginBottom: '14px', lineHeight: '1.4' }}>
-                        KITA RESMI PACARAN YA {targetName ? targetName.toUpperCase() : 'KAMU'}!
+                        {t.official(targetName)}
                     </h1>
                     <img
-                        src="https://media1.tenor.com/m/b_rlhykPQ4AAAAAC/love.gif"
+                        src={COUPLE_IMAGE}
                         alt="couple"
                         loading="eager"
                         decoding="async"
-                        style={{ maxWidth: '100%', maxHeight: '190px', borderRadius: '16px', objectFit: 'cover', marginBottom: '14px' }}
                     />
-                    <p style={{ color: '#ff758c', fontSize: '1rem', fontWeight: 'bold', margin: 0 }}>
-                        muah!
+                    <p style={{ color: 'var(--pink)', fontSize: '1rem', fontWeight: 'bold', margin: 0 }}>
+                        {t.kiss}
                     </p>
                 </>
             ) : (
@@ -371,28 +337,19 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, onSuccess }) => {
                         alt="reaction"
                         loading="eager"
                         decoding="async"
-                        style={{ maxWidth: '100%', maxHeight: '180px', borderRadius: '14px', objectFit: 'cover', display: 'block', margin: '0 auto 16px', transition: 'opacity 0.3s ease' }}
                     />
 
                     {!isAccepted && (
                         <div ref={buttonsRef} className="buttons" style={{ display: 'flex', gap: '12px', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', marginTop: '0.8rem' }}>
                             <button
-                                className="btn yes-btn"
+                                className="btn btn-pink yes-btn"
                                 onClick={handleYesClick}
                                 style={{
                                     padding: yesPadding,
                                     fontSize: yesFontSize,
-                                    background: 'linear-gradient(135deg,#ff4d79,#ff758c)',
-                                    color: 'white',
-                                    border: 'none',
-                                    borderRadius: '50px',
-                                    cursor: 'pointer',
-                                    fontWeight: 'bold',
-                                    boxShadow: '0 4px 16px rgba(255,77,121,0.4)',
-                                    touchAction: 'manipulation',
                                 }}
                             >
-                                IYA mau!
+                                {t.yes}
                             </button>
 
                             <button
@@ -411,13 +368,6 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, onSuccess }) => {
                                 style={{
                                     padding: '9px 20px',
                                     fontSize: noFontSize,
-                                    backgroundColor: '#f5f5f5',
-                                    color: '#888',
-                                    border: '2px solid #e0e0e0',
-                                    borderRadius: '50px',
-                                    cursor: 'pointer',
-                                    fontWeight: 'bold',
-                                    touchAction: 'manipulation',
                                     ...(isRunning ? {
                                         position: 'relative' as const,
                                         transform: `translate3d(${noBtnOffset.x}px, ${noBtnOffset.y}px, 0)`,
@@ -432,8 +382,8 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, onSuccess }) => {
                     )}
 
                     {noCount > 0 && !isAccepted && (
-                        <p style={{ color: '#ffb3c6', fontSize: '0.75rem', marginTop: '10px', marginBottom: 0 }}>
-                            Kamu udah nyoba pencet tombol gamau sebanyak {noCount}x loh
+                        <p style={{ color: 'var(--ink-soft)', fontSize: '0.75rem', marginTop: '10px', marginBottom: 0 }}>
+                            {t.noCount(noCount)}
                         </p>
                     )}
                 </>

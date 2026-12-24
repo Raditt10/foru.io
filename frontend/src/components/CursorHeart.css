@@ -1,0 +1,42 @@
+/* Di atas semuanya, termasuk halaman surat, tapi tidak pernah menghalangi klik */
+.cursor-heart {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100000;
+  color: var(--pink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.cursor-heart[data-mood] {
+  opacity: 1;
+}
+
+.cursor-heart svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* Garis tepi putih, seperti kursor biasa, supaya tetap terlihat di atas tombol pink */
+.cursor-heart svg:first-child {
+  stroke: #fff;
+  stroke-width: 3;
+  paint-order: stroke;
+}
+
+.cursor-heart svg + svg {
+  position: absolute;
+  inset: 0;
+}
+
+.frown,
+[data-mood='sad'] .smile {
+  visibility: hidden;
+}
+
+[data-mood='sad'] .frown {
+  visibility: visible;
+}

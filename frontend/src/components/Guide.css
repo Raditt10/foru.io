@@ -1,0 +1,276 @@
+.guide .nav-actions {
+  grid-column: -2 / -1;
+}
+
+.guide-head,
+.guide-body {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.guide-head {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.guide-head h1 {
+  margin: 0;
+  color: var(--pink-soft);
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.guide-head h1 span {
+  display: block;
+  color: var(--pink-deep);
+}
+
+.guide-head p {
+  max-width: 34rem;
+  margin: 1.2rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.guide-head img {
+  margin-right: 1.5rem;
+  rotate: 7deg;
+  filter: drop-shadow(0 20px 20px rgba(140, 20, 70, 0.25));
+}
+
+.guide-body {
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+  padding-bottom: 8rem;
+  counter-reset: section;
+}
+
+/* ---------- Daftar isi ---------- */
+
+.toc {
+  position: sticky;
+  top: 2rem;
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.95rem;
+}
+
+.toc b {
+  margin-bottom: 0.5rem;
+}
+
+.toc a {
+  padding: 0.4rem 0;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--pink);
+}
+
+/* ---------- Langkah ---------- */
+
+.guide article {
+  padding-block: 2.25rem;
+  border-top: 1px solid var(--petal);
+  scroll-margin-top: 0.5rem;
+  line-height: 1.65;
+}
+
+.guide article:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.guide article h2 {
+  color: var(--ink);
+  font-size: clamp(1.35rem, 2.6vw, 1.65rem);
+  letter-spacing: -0.03em;
+}
+
+.guide .numbered {
+  counter-increment: section;
+  counter-reset: item;
+}
+
+.guide .numbered h2::before {
+  content: counter(section) '. ';
+  color: var(--pink);
+}
+
+.guide article > p {
+  margin: 0.8rem 0 0;
+  color: var(--ink-soft);
+}
+
+.guide ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* kode panjang digulir di kotaknya, bukan melebarkan halaman */
+  gap: 1rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide li {
+  position: relative;
+  padding-left: 2.6rem;
+}
+
+.guide li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 0.5rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pink);
+}
+
+.guide .numbered li {
+  counter-increment: item;
+}
+
+.guide .numbered li::before {
+  content: counter(section) '.' counter(item);
+  top: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  color: var(--pink);
+  background: none;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.guide li a {
+  color: var(--pink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.guide code {
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+  color: var(--pink-deep);
+  background: var(--blush);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.code {
+  position: relative;
+  margin-top: 0.75rem;
+  border-radius: 16px;
+  color: #fbe6ee;
+  background: var(--ink);
+}
+
+.code pre {
+  margin: 0;
+  padding: 1.1rem 6rem 1.1rem 1.25rem;
+  border-radius: inherit;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+.code button {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  padding: 0.35rem 0.8rem;
+  border: 0;
+  border-radius: 99px;
+  color: #fff;
+  background: #54384a;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.code button:hover {
+  background: #6b4a5e;
+}
+
+.guide .callout {
+  margin-top: 1.4rem;
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  color: var(--ink);
+  background: #fff3f8;
+}
+
+.guide dl {
+  display: grid;
+  gap: 1.3rem;
+  margin: 1.2rem 0 0;
+}
+
+.guide dt {
+  font-weight: 600;
+}
+
+.guide dd {
+  margin: 0.25rem 0 0;
+  color: var(--ink-soft);
+}
+
+.guide .footer {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.guide .footer > a {
+  color: var(--pink-deep);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .guide-head,
+  .guide-body {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: 1.25rem;
+  }
+
+  .guide-head {
+    gap: 1.5rem;
+  }
+
+  .guide-head img {
+    order: -1;
+    width: 104px;
+    height: auto;
+    margin: 0 0 0 0.4rem;
+  }
+
+  /* Beri tempat untuk tombol salin di atas kode */
+  .code pre {
+    padding: 3.1rem 1.25rem 1.1rem;
+  }
+
+  .toc {
+    position: static;
+    padding: 1.2rem 1.4rem;
+    border-radius: 20px;
+    background: #fff3f8;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1120px) {
+  .guide-head,
+  .guide-body {
+    margin-inline: 1.25rem;
+  }
+}

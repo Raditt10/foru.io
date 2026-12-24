@@ -1,0 +1,507 @@
+.letter {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+
+/* Cahaya di tengah supaya amplop dan kartu terasa menonjol */
+.letter::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 58% at 50% 46%, rgba(255, 255, 255, 0.9), transparent 72%),
+    linear-gradient(125deg, #f9cfe5, #f2abe2 48%, #f8a5c6);
+  pointer-events: none;
+}
+
+.letter-brand {
+  position: fixed;
+  top: 1rem;
+  left: 1.1rem;
+  z-index: 10001;
+  font-size: 1.15rem;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--pink);
+  pointer-events: none;
+  z-index: 1;
+  animation: heartsIn 1.4s ease-out;
+}
+
+@keyframes heartsIn {
+  from { opacity: 0; }
+}
+
+.hearts svg {
+  position: absolute;
+  top: 0;
+  animation: heartRise linear infinite;
+}
+
+@keyframes heartRise {
+  0% { transform: translate3d(0, 105vh, 0); }
+  50% { transform: translate3d(14px, 45vh, 0); }
+  100% { transform: translate3d(0, -15vh, 0); }
+}
+
+/* Tanpa gerakan, hatinya hanya akan menumpuk di tepi atas */
+@media (prefers-reduced-motion: reduce) {
+  .hearts {
+    display: none;
+  }
+}
+
+/* `scale` terpisah dari `transform`, jadi hover dan tekan tetap jalan saat berdenyut */
+@keyframes pulse {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.04; }
+}
+
+@keyframes floatContainer {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  10% { transform: translate3d(-8px, 0, 0) rotate(-1deg); }
+  30% { transform: translate3d(8px, 0, 0) rotate(1deg); }
+  50% { transform: translate3d(-5px, 0, 0); }
+  70% { transform: translate3d(5px, 0, 0); }
+  90% { transform: translate3d(-2px, 0, 0); }
+}
+
+/* ---------- Amplop ---------- */
+
+.start-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.envelope-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  animation: floatContainer 4s ease-in-out infinite;
+}
+
+.envelope-container {
+  position: relative;
+  width: min(290px, 74vw);
+  aspect-ratio: 5 / 4;
+  cursor: grab;
+  perspective: 1000px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.envelope-container:active {
+  cursor: grabbing;
+}
+
+/* Surat yang sudah terbuka bisa digulir dan dipilih seperti biasa */
+.envelope-container:has([data-flat]) {
+  cursor: auto;
+  touch-action: auto;
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+
+/* --depth: 1 = tebal, 0 = pipih. --light: arah kilau, keduanya diatur useSpin */
+.envelope-tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.envelope-tilt[data-flat] {
+  transform-style: flat;
+  perspective: 1000px;
+}
+
+.envelope-back,
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Lapisan luar merah anggur, lapisan tengah emas seperti tepi kartu undangan */
+.envelope-back {
+  z-index: 1;
+  background: #56092a;
+  transform: translateZ(calc(var(--z) * var(--depth) * 1.6px));
+}
+
+.envelope-back:nth-child(5) {
+  background: #d3a25c;
+}
+
+.envelope-back:nth-child(9) {
+  background: linear-gradient(#4a0820, #6a0e30);
+}
+
+.envelope-back:first-child {
+  box-shadow:
+    0 14px 24px rgba(140, 20, 70, 0.2),
+    0 36px 60px rgba(140, 20, 70, 0.28);
+}
+
+/* ---------- Sisi alamat, di balik amplop ---------- */
+
+.envelope-address {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  border-radius: 8px;
+  color: #f3d9a4;
+  background:
+    linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.16) 50%, transparent 62%) calc(50% + var(--light) * 1%) 0 / 260% 100%,
+    linear-gradient(150deg, #8a1742, #5d0b29);
+  transform: rotateY(180deg) translateZ(calc(var(--depth) * 7px));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.envelope-address::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(227, 183, 120, 0.55);
+  border-radius: 4px;
+}
+
+.envelope-address small {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.envelope-address b {
+  display: -webkit-box;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* Tepi bergerigi perangko */
+.stamp {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 64px;
+  background: radial-gradient(circle, transparent 2.4px, #fff3ea 2.8px) -4px -4px / 8px 8px;
+}
+
+.stamp::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  background: #fff3ea;
+}
+
+.stamp img {
+  position: relative;
+  width: 34px;
+}
+
+.envelope-front {
+  z-index: 3;
+  transform: translateZ(calc(var(--depth) * 7px));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+}
+
+/* Selalu berukuran penuh dan hanya di-scale, supaya animasi buka tidak menghitung ulang layout */
+.envelope-paper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  width: min(88vw, 460px);
+  padding: 2.75rem 2rem;
+  background: linear-gradient(170deg, #fff 45%, #fff1f6);
+  border-radius: 30px;
+  box-shadow:
+    0 2px 4px rgba(140, 20, 70, 0.1),
+    0 14px 28px rgba(140, 20, 70, 0.14),
+    0 36px 64px rgba(140, 20, 70, 0.18);
+  z-index: 2;
+  text-align: center;
+}
+
+.envelope-paper h2 {
+  margin: 0 0 0.6rem;
+  color: var(--pink-deep);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.modal-desc {
+  margin: 0 0 1.6rem;
+  max-height: 45vh;
+  color: var(--ink-soft);
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 62%;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  transform: translateZ(calc(var(--depth) * 8px));
+  transform-origin: top;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.flap-inside,
+.envelope-flap[data-open] .flap-outside {
+  visibility: hidden;
+}
+
+.envelope-flap[data-open] .flap-inside {
+  visibility: visible;
+}
+
+/* Kilau yang menyapu permukaan saat amplop diputar */
+.envelope-gloss {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 8px;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.2) 50%, transparent 62%) calc(50% + var(--light) * 1%) 0 / 260% 100%;
+  transform: translateZ(calc(var(--depth) * 9px));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+}
+
+[data-flat] .envelope-gloss {
+  visibility: hidden;
+}
+
+/* ---------- Pin logam ---------- */
+
+.envelope-pin {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: 0 5px 10px rgba(46, 3, 18, 0.55);
+  transform: translateZ(calc(var(--depth) * 9.5px));
+  transform-style: preserve-3d;
+  z-index: 5;
+  cursor: inherit;
+}
+
+.envelope-pin i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #94692f;
+  transform: translateZ(calc(var(--z) * var(--depth) * 1.4px));
+}
+
+/* Cincin emas sikat: pantulannya berputar mengikuti arah cahaya */
+.envelope-pin i:nth-child(5) {
+  background: conic-gradient(from calc(var(--light) * 2deg), #a87a3c, #fbecc6, #b98a46, #8a622b, #f4dda6, #b98a46, #fff3d6, #94692f, #e3bd7c, #a87a3c);
+}
+
+/* Permukaan tengah yang cembung */
+.envelope-pin i:nth-child(6) {
+  inset: 7px;
+  background: radial-gradient(circle at calc(38% + var(--light) * 0.35%) 28%, #fffaf0, #f3d9a4 26%, #c9964f 66%, #8f6530);
+  box-shadow:
+    0 0 0 1px rgba(110, 74, 28, 0.55),
+    0 1px 3px rgba(70, 40, 8, 0.6);
+}
+
+.text-hint {
+  max-width: 88vw;
+  padding: 1rem 2rem;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 14px 30px -10px rgba(140, 20, 70, 0.3);
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none; /* setelah memudar masih menindih tombol di surat yang panjang */
+}
+
+.text-hint p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.text-hint .click-hint {
+  margin-top: 0.3rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* ---------- Janji sebelum pertanyaan ---------- */
+
+.promise {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--pink-deep);
+  font-size: clamp(1.4rem, 4.6vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  animation: promise 2.6s ease both;
+}
+
+@keyframes promise {
+  0% { opacity: 0; transform: translateY(10px); }
+  20%, 82% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+
+/* ---------- Kartu pertanyaan ---------- */
+
+.container {
+  position: relative;
+  max-width: 90vw;
+  padding: 2.2rem 2rem;
+  text-align: center;
+  z-index: 10;
+}
+
+/* Tumpukan kertas: lembar belakang yang miring, lalu lembar utama */
+.container::before,
+.container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+}
+
+.container::before {
+  z-index: -2;
+  background: linear-gradient(#ffc2d9, #ff9fc1);
+  transform: rotate(-3deg);
+  box-shadow: 0 24px 48px rgba(140, 20, 70, 0.22);
+}
+
+.container::after {
+  z-index: -1;
+  background: linear-gradient(170deg, #fff 45%, #fff1f6);
+  box-shadow:
+    0 2px 4px rgba(140, 20, 70, 0.1),
+    0 12px 24px rgba(140, 20, 70, 0.14);
+}
+
+.container.is-shaking {
+  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.title {
+  margin: 0 0 1.2rem;
+  color: var(--pink-deep);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+/* Foto polaroid. Latar dan lebar minimum menjaga bingkainya selama gambar dimuat */
+.container img {
+  display: block;
+  height: min(250px, 32vh);
+  min-width: 200px;
+  max-width: 100%;
+  object-fit: cover;
+  margin: 0.4rem auto 1.5rem;
+  border: 9px solid #fff;
+  border-bottom-width: 26px;
+  border-radius: 6px;
+  background: var(--blush);
+  rotate: -2deg;
+  box-shadow:
+    0 1px 3px rgba(90, 20, 50, 0.25),
+    0 12px 24px rgba(90, 20, 50, 0.2);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.start-btn,
+.yes-btn {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.no-btn {
+  color: var(--ink-soft);
+  background: linear-gradient(#fff, #f6eaef);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 1px rgba(123, 92, 106, 0.16),
+    0 8px 16px -8px rgba(90, 40, 60, 0.4);
+}
+
+.no-btn.running {
+  z-index: 20;
+  color: var(--pink);
+  touch-action: none;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (max-width: 768px) {
+  .container {
+    max-width: 380px;
+    padding: 1.8rem 1.3rem;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+}
