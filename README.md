@@ -1,177 +1,118 @@
-﻿<div align="center">
+<div align="center">
 
-<img src="./.github/banner.svg" alt="foru.io banner" width="100%" />
+<img src="./.github/banner.jpg" alt="foru.io: Nembak doi, cukup satu link" width="100%" />
 
-<h3>Web interaktif untuk confess dengan cara yang kreatif.</h3>
+<br /><br />
 
 <p>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff5f8f?style=flat-square" alt="License: MIT" /></a>
-  <img src="https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node >= 20" />
-  <img src="https://img.shields.io/badge/docker-ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker ready" />
-  <img src="https://img.shields.io/github/last-commit/Raditt10/foru.io?style=flat-square&color=7b2ff7" alt="Last commit" />
-  <img src="https://img.shields.io/github/stars/Raditt10/foru.io?style=flat-square&color=e0407a" alt="Stars" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-b3124a?style=flat-square" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/node-%3E%3D20-e11d5f?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node >= 20" />
+  <img src="https://img.shields.io/badge/docker-ready-e04a82?style=flat-square&logo=docker&logoColor=white" alt="Docker ready" />
+  <img src="https://img.shields.io/github/stars/Raditt10/foru.io?style=flat-square&color=d3a25c" alt="Stars" />
 </p>
 
 <p>
   <a href="#fitur">Fitur</a> •
-  <a href="#preview">Preview</a> •
-  <a href="#tech-stack">Tech Stack</a> •
-  <a href="#memulai">Memulai</a> •
-  <a href="#konfigurasi">Konfigurasi</a> •
-  <a href="#api">API</a> •
-  <a href="#lisensi">Lisensi</a>
+  <a href="#menjalankan">Menjalankan</a> •
+  <a href="#bot-discord">Bot Discord</a> •
+  <a href="#format-link">Format link</a> •
+  <a href="#pengembangan">Pengembangan</a>
 </p>
 
 </div>
 
----
+**foru.io** adalah aplikasi web interaktif untuk "nembak" seseorang secara kreatif. Tulis namanya, kirim link-nya, lalu biarkan dia membuka amplop, membaca suratmu, dan menjawab sendiri.
 
-## Tentang
-
-**foru.io** adalah aplikasi web interaktif untuk "nembak" seseorang secara kreatif. Buat link personal lewat Discord bot atau langsung, lalu kirim ke doi. Halaman yang terbuka menampilkan animasi amplop, countdown untuk orang yang kamu suka!
-
+<img src="./.github/preview.jpg" alt="Halaman utama, panduan bot, amplop, surat, pertanyaan, dan tanggal jadian" width="100%" />
 
 ## Fitur
 
-| Fitur | Deskripsi |
+| | |
 | :--- | :--- |
-| **Animasi Amplop** | Pembuka halaman dengan animasi GSAP yang halus. |
-| **Countdown** | Membangun suasana sebelum pertanyaan utama muncul. |
-| **Tombol "Gamau" Kabur** | Tombol penolakan yang berpindah posisi saat didekati. |
-| **Confetti** | Efek perayaan saat jawaban "IYA mau!" dipilih. |
-| **Discord Bot** | Command `!tembak <nama>` / `!gombal <nama>` untuk generate link personal. |
-| **Discord Webhook** | Notifikasi real-time ketika target menerima. |
-| **Responsif** | Optimal di desktop maupun mobile. |
-| **Docker Ready** | Deploy frontend + backend dengan satu perintah. |
+| **Amplop 3D** | Bisa diputar dengan mouse atau jari, lengkap dengan sisi alamat dan pin emas. |
+| **Surat buatan sendiri** | Pakai teks bawaan, atau tulis isi surat dan pertanyaannya sendiri. |
+| **Tombol "gamau" yang kabur** | Tiga kali nolak masih dilayani. Setelah itu tombolnya lari. |
+| **Perayaan** | Confetti dan tanggal jadian langsung muncul begitu dijawab "IYA mau!". |
+| **Dua bahasa** | Indonesia dan Inggris, dari halaman utama sampai isi surat. |
+| **Bot Discord** | Buat link lewat `!tembak <nama>`, dan terima kabar "IYA" lewat webhook. |
 
-## Preview
+## Menjalankan
 
-<div align="center">
-
-<img src="./.github/preview.svg" alt="Preview: desktop halaman utama, halaman target, dan mobile" width="100%" />
-
-</div>
-
-## Tech Stack
-
-| Layer | Teknologi | Kegunaan |
-| :--- | :--- | :--- |
-| Frontend | <img src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React_19" /> | Library UI |
-| Frontend | <img src="https://img.shields.io/badge/Vite_7-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite_7" /> | Build tool & dev server |
-| Frontend | <img src="https://img.shields.io/badge/TypeScript_5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript_5.9" /> | Type safety |
-| Frontend | <img src="https://img.shields.io/badge/GSAP_3.14-88CE02?style=for-the-badge&logo=greensock&logoColor=white" alt="GSAP_3.14" /> | Animasi |
-| Backend | <img src="https://img.shields.io/badge/Node.js_20-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js_20" /> | Runtime |
-| Backend | <img src="https://img.shields.io/badge/Express_5-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express_5" /> | REST API |
-| Backend | <img src="https://img.shields.io/badge/Discord.js_14-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord.js_14" /> | Bot & webhook |
-| Infrastruktur | <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" /> | Containerisasi |
-| Infrastruktur | <img src="https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white" alt="Nginx" /> | Static serving |
-
-## Struktur Project
-
-```
-foru.io/
-├── backend/               # Express API + Discord bot
-│   ├── server.js          # Entry point & routes
-│   └── utils/
-│       ├── discord.js     # Webhook notifier
-│       └── discordBot.js  # Bot command handler
-├── frontend/              # React + Vite app
-│   ├── src/components/    # Background, Gombalan, HeartEffect
-│   └── nginx.conf         # Konfigurasi Nginx production
-├── screenshot/            # Gambar preview
-└── docker-compose.yml
-```
-
-## Memulai
-
-### Prasyarat
-
-- [Node.js](https://nodejs.org/) **v20+**
-- [Docker](https://www.docker.com/) *(opsional, untuk deployment)*
-- Discord Bot Token & Webhook URL *(opsional, untuk fitur Discord)*
-
-### Instalasi Lokal
+### Dengan Docker
 
 ```bash
-# 1. Clone repository
 git clone https://github.com/Raditt10/foru.io.git
 cd foru.io
+docker compose up -d --build
+```
 
-# 2. Jalankan backend
+Buka `http://localhost:4001`. Jalankan ulang perintah terakhir setiap kali kode atau `backend/.env` berubah.
+
+### Tanpa Docker
+
+Butuh [Node.js](https://nodejs.org/) 20 atau lebih baru.
+
+```bash
+# Terminal 1: backend di http://localhost:5000
 cd backend
 npm install
-cp .env.example .env   # atau buat .env manual, lihat bagian Konfigurasi
+cp .env.example .env
 node server.js
 
-# 3. Jalankan frontend (terminal baru)
+# Terminal 2: frontend di http://localhost:5173
 cd frontend
 npm install
 npm run dev
 ```
 
-Frontend berjalan di `http://localhost:5173`, backend di `http://localhost:5000`.
+## Bot Discord
 
-### Menggunakan Docker
+Bot dan webhook bersifat opsional. Tanpa keduanya, aplikasi tetap berjalan normal.
 
-```bash
-docker compose up -d --build
-```
+Panduan lengkap dari membuat bot sampai mengatasi masalah ada di halaman **`/discord`** pada aplikasinya, misalnya `http://localhost:4001/discord`. Pengaturannya disimpan di `backend/.env`:
 
-Aplikasi tersedia di `http://localhost:4001`.
-
-## Konfigurasi
-
-Buat file `backend/.env`:
-
-| Variabel | Wajib | Default | Deskripsi |
-| :--- | :-: | :--- | :--- |
-| `PORT` | – | `5000` | Port server backend. |
-| `DISCORD_BOT_TOKEN` | – | – | Token bot untuk command `!tembak` / `!gombal`. |
-| `DISCORD_WEBHOOK_URL` | – | – | Webhook tujuan notifikasi saat target menerima. |
-| `FRONTEND_URL` | – | `http://localhost:5173` | Base URL yang dipakai bot untuk membuat link. |
-
-```env
-PORT=5000
-DISCORD_BOT_TOKEN=your_bot_token
-DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/xxx/yyy
-FRONTEND_URL=https://for-u.io
-```
-
-## Penggunaan
-
-**Via Discord**
-
-```
-!tembak NamaDia
-```
-
-Bot akan membalas dengan link personal, contoh: `https://for-u.io/?target=NamaDia`.
-
-**Manual** — cukup tambahkan query `?target=<nama>` ke URL frontend.
-
-## API
-
-| Method | Endpoint | Deskripsi |
+| Variabel | Default | Kegunaan |
 | :--- | :--- | :--- |
-| `GET` | `/api/health` | Health check server. |
-| `POST` | `/api/track` | Mencatat jawaban & mengirim notifikasi ke Discord webhook. |
+| `DISCORD_BOT_TOKEN` | – | Token bot untuk perintah `!tembak` dan `!gombal`. |
+| `DISCORD_WEBHOOK_URL` | – | Tujuan kabar saat doi menjawab "IYA". |
+| `FRONTEND_URL` | `http://localhost:5173` | Alamat situs di link buatan bot. Dengan Docker, isi `http://localhost:4001` atau domainmu. |
+| `PORT` | `5000` | Port backend. Di Docker selalu `5000`. |
 
-## Kontribusi
+## Format link
 
-Kontribusi sangat terbuka!
+Link dibuat otomatis di halaman utama. Kalau mau menulisnya sendiri:
 
-1. Fork repository ini
-2. Buat branch fitur: `git checkout -b feat/fitur-baru`
-3. Commit perubahan: `git commit -m "feat: tambah fitur baru"`
-4. Push ke branch: `git push origin feat/fitur-baru`
-5. Buka Pull Request
+| Parameter | Isi |
+| :--- | :--- |
+| `target` | Nama doi. Wajib. |
+| `lang` | `en` untuk surat berbahasa Inggris. |
+| `msg` | Isi surat, maksimal 300 karakter. |
+| `ask` | Pertanyaan setelah nama, maksimal 80 karakter. |
+
+Contoh: `http://localhost:4001/?target=Rara&ask=nonton%20yuk%3F`
+
+Nama dan isi surat tersimpan di link, jadi siapa pun yang memegang link-nya bisa membacanya.
+
+## Pengembangan
+
+```
+foru.io/
+├── backend/                  # Express + discord.js
+│   ├── server.js             # /api/health dan /api/track
+│   └── utils/                # Bot dan webhook Discord
+├── frontend/                 # React 19 + Vite + TypeScript, animasi GSAP
+│   ├── src/components/
+│   │   ├── Landing.tsx       # Halaman utama
+│   │   ├── Guide.tsx         # Panduan bot (/discord)
+│   │   ├── Letter.tsx        # Amplop dan surat
+│   │   ├── Gombalan.tsx      # Pertanyaan dan perayaan
+│   │   └── *.text.ts         # Semua teks, Indonesia dan Inggris
+│   └── nginx.conf
+└── docker-compose.yml
+```
+
+Kontribusi terbuka. Buat branch, lalu kirim pull request. Sebelum itu, pastikan `npm run lint` dan `npm run build` di folder `frontend` lolos.
 
 ## Lisensi
 
-Didistribusikan di bawah **MIT License**. Lihat [`LICENSE`](./LICENSE) untuk detail.
-
----
-
-<div align="center">
-  <sub>Dibuat oleh <a href="https://github.com/Raditt10">Raditt10</a></sub>
-</div>
+[MIT](./LICENSE). Dibuat oleh [Raditt10](https://github.com/Raditt10).
