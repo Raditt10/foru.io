@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./.github/banner.jpg" alt="foru.io: Nembak doi, cukup satu link" width="100%" />
+<p><img src="./.github/banner.jpg" alt="foru.io: Nembak doi, cukup satu link" width="100%" /></p>
 
 <p>
   <a href="https://github.com/Raditt10/foru.io/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Raditt10/foru.io/ci.yml?branch=main&style=flat-square&label=CI" alt="Status CI" /></a>
