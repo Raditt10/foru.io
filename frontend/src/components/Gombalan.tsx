@@ -46,7 +46,6 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, lang, question, onSucce
     const titleRef = useRef<HTMLHeadingElement>(null);
     const imageRef = useRef<HTMLImageElement>(null);
     const buttonsRef = useRef<HTMLDivElement>(null);
-    const acceptAudioRef = useRef<HTMLAudioElement | null>(null);
 
     const isMobile = typeof window !== 'undefined' && (window.innerWidth <= 768 || window.matchMedia('(pointer: coarse)').matches);
 
@@ -77,45 +76,11 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, lang, question, onSucce
         setTimeout(() => setIsShaking(false), 500);
     };
 
-    /* ─── Audio crossfade helper ─── */
-    const crossfadeToAcceptSong = () => {
-        const bgMusic = document.getElementById('bgMusic') as HTMLAudioElement | null;
-
-        // Fade out background music
-        if (bgMusic && !bgMusic.paused) {
-            const fadeOut = setInterval(() => {
-                if (bgMusic.volume > 0.04) {
-                    bgMusic.volume = Math.max(0, bgMusic.volume - 0.04);
-                } else {
-                    bgMusic.pause();
-                    bgMusic.volume = 0;
-                    clearInterval(fadeOut);
-                }
-            }, 60);
-        }
-
-        // Fade in acceptance song
-        const audio = new Audio('/somebody_pleasure.mp3');
-        audio.volume = 0;
-        audio.loop = true;
-        acceptAudioRef.current = audio;
-
-        audio.play().then(() => {
-            let vol = 0;
-            const fadeIn = setInterval(() => {
-                vol = Math.min(vol + 0.02, 0.5);
-                audio.volume = vol;
-                if (vol >= 0.5) clearInterval(fadeIn);
-            }, 50);
-        }).catch(e => console.log('Accept audio blocked:', e));
-    };
-
     /* ─── Yes handler ─── */
     const handleYesClick = () => {
         setIsAccepted(true);
         preload([COUPLE_IMAGE, DATE_IMAGE]);
         onSuccess(noCount);
-        crossfadeToAcceptSong();
 
         // Optimized lightweight confetti bursts for mobile
         const duration = 2500;
