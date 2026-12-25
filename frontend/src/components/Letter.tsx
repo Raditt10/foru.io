@@ -1,6 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react';
 import Gombalan from './Gombalan';
 import HeartEffect from './HeartEffect';
+import { Bouquet, Garden } from './Flowers';
 import gsap from 'gsap';
 import { saveLang, type Lang } from '../lang';
 import { useSpin } from '../useSpin';
@@ -28,6 +29,7 @@ function Letter({ targetName, lang, message, question }: LetterProps) {
   const textHintRef = useRef<HTMLDivElement>(null);
   const envelopeFrontRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
+  const bouquetRef = useRef<HTMLDivElement>(null);
   const spin = useSpin(tiltRef);
 
   useEffect(() => {
@@ -132,10 +134,10 @@ function Letter({ targetName, lang, message, question }: LetterProps) {
       ease: "power3.out"
     })
 
-    // 4. Amplop jatuh & menghilang
-    .to([envelopeFrontRef.current, ...layers, flapRef.current], {
+    // 4. Amplop dan buketnya jatuh & menghilang
+    .to([bouquetRef.current, envelopeFrontRef.current, ...layers, flapRef.current], {
       y: 90,
-      opacity: 0,
+      autoAlpha: 0,
       duration: 0.45,
       ease: "power3.in"
     }, "-=0.2")
@@ -165,6 +167,7 @@ function Letter({ targetName, lang, message, question }: LetterProps) {
 
   return (
     <div className="letter">
+      <Garden />
       {isEnvelopeOpened && <HeartEffect />}
 
       <audio id="bgMusic" loop preload="metadata">
@@ -188,6 +191,7 @@ function Letter({ targetName, lang, message, question }: LetterProps) {
               onClick={!isEnvelopeOpened ? handleOpenEnvelope : undefined}
               {...(!isEnvelopeOpened && spin.handlers)}
             >
+              <Bouquet ref={bouquetRef} />
               <div className="envelope-tilt" ref={tiltRef}>
               {/* Tumpukan lapisan tipis ini yang membentuk ketebalan amplop. Tiap lapisan 3D mahal digambar,
                   jadi hanya tepi luar dan pengapit lapisan emas (z 0) yang dipasang */}

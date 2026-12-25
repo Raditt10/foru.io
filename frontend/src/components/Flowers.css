@@ -1,0 +1,117 @@
+.garden {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Pangkalnya di tengah amplop, jadi hanya kepala bunganya yang terlihat di atas */
+.bouquet {
+  position: absolute;
+  inset: 0 0 48%;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  /* Seluruh buket berayun sebagai satu lapisan, jauh lebih ringan daripada tujuh bunga sendiri-sendiri */
+  animation: bouquetSway 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes bouquetSway {
+  from { rotate: -1.6deg; }
+  to { rotate: 1.6deg; }
+}
+
+.flower {
+  position: absolute;
+  bottom: 0;
+  left: var(--left, 50%);
+  height: var(--height);
+  translate: calc(var(--pivot) * -1) 0;
+  rotate: var(--lean);
+  transform-origin: var(--pivot) 100%;
+  opacity: 0;
+}
+
+.flower.grown {
+  opacity: 1;
+  animation: flowerGrow 1.3s cubic-bezier(0.2, 0.8, 0.3, 1) var(--delay, 0s) backwards;
+}
+
+@keyframes flowerGrow {
+  from { translate: calc(var(--pivot) * -1) 104%; }
+}
+
+/* Di buket bunganya mekar dari pangkal, karena tidak ada tepi layar yang menutupinya */
+.bouquet .flower.grown {
+  animation-name: bouquetGrow;
+}
+
+@keyframes bouquetGrow {
+  from { scale: 0; }
+}
+
+/* Angin berpindah antara kiri dan kanan (data-wind diatur Garden), jadi hanya satu bunga besar yang
+   beranimasi. Dua sekaligus terlalu berat untuk perangkat tanpa akselerasi grafis */
+[data-wind='left'] .near-left.grown,
+[data-wind='right'] .near-right.grown {
+  animation: flowerBreeze 6s ease-in-out;
+}
+
+@keyframes flowerBreeze {
+  28% { rotate: calc(var(--lean) + 2.6deg); }
+  66% { rotate: calc(var(--lean) - 1.8deg); }
+}
+
+/* Pangkal tangkai sedikit di bawah layar supaya ujungnya tidak terlihat saat berayun */
+.garden .flower {
+  bottom: -3vh;
+}
+
+.near-left {
+  --left: 13%;
+  --lean: -3deg;
+  --height: min(80vh, 58vw);
+  --delay: 0.15s;
+}
+
+.near-right {
+  --left: 85%;
+  --lean: 3deg;
+  --height: min(82vh, 60vw);
+  --delay: 0.3s;
+}
+
+.far-left {
+  --left: 4%;
+  --lean: -5deg;
+  --height: min(100vh, 74vw);
+}
+
+.far-right {
+  --left: 97%;
+  --lean: -10deg;
+  --height: min(74vh, 56vw);
+  --delay: 0.1s;
+}
+
+/* Di HP bunga samping cukup setinggi ruang kosong di bawah tulisan petunjuk */
+@media (max-width: 600px) {
+  .near-left,
+  .near-right {
+    --height: min(60vw, 27vh);
+  }
+
+  .far-left {
+    --height: min(74vw, 32vh);
+  }
+
+  .far-right {
+    --height: min(54vw, 24vh);
+  }
+}
+
+/* Layar pendek: buket mengecil supaya tidak menyentuh logo */
+@media (max-height: 700px) {
+  .bouquet {
+    top: 17%;
+  }
+}
