@@ -23,7 +23,7 @@ export const useSpin = (ref: RefObject<HTMLElement | null>) => {
     render();
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // Masuk sambil berputar dari sisi alamat, sekaligus memberi tahu bahwa amplopnya bisa diputar
-    const intro = gsap.from(current, { rx: -14, ry: -205, duration: 1.8, ease: 'power3.out', onUpdate: render });
+    const intro = gsap.fromTo(current, { rx: -14, ry: -205 }, { ...REST, duration: 1.8, ease: 'power3.out', onUpdate: render });
     return () => { intro.revert(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
