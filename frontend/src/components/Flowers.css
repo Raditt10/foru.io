@@ -110,6 +110,12 @@
 }
 
 /* Layar pendek: buket mengecil supaya tidak menyentuh logo */
+@media (max-width: 600px) and (max-height: 800px) {
+  .bouquet {
+    top: 9%;
+  }
+}
+
 @media (max-height: 700px) {
   .bouquet {
     top: 17%;
