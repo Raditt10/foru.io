@@ -53,7 +53,10 @@
    beranimasi. Dua sekaligus terlalu berat untuk perangkat tanpa akselerasi grafis */
 [data-wind='left'] .near-left.grown,
 [data-wind='right'] .near-right.grown {
-  animation: flowerBreeze 6s ease-in-out;
+  /* flowerGrow tetap dicantumkan. Kalau hilang lalu kembali, bunganya tumbuh ulang tiap angin berpindah */
+  animation:
+    flowerGrow 1.3s cubic-bezier(0.2, 0.8, 0.3, 1) var(--delay, 0s) backwards,
+    flowerBreeze 6s ease-in-out;
 }
 
 @keyframes flowerBreeze {
