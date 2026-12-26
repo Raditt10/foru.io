@@ -117,7 +117,7 @@ function Letter({ targetName, lang, message, question }: LetterProps) {
       duration: 0.3,
       ease: "power2.in"
     }, "-=0.1")
-    // Tepat saat tegak lurus, ganti ke sisi dalam yang berlapis motif
+    // Tepat saat tegak lurus, ganti ke sisi dalam
     .set(flapRef.current, { attr: { 'data-open': '' } })
     .to(flapRef.current, {
       rotateX: 180,
@@ -247,11 +247,10 @@ function Letter({ targetName, lang, message, question }: LetterProps) {
                       <stop offset="0.5" stopColor="#d3a25c" />
                       <stop offset="1" stopColor="#f0d29a" />
                     </linearGradient>
-                    {/* Hatinya terbalik karena sisi dalam terlihat setelah flap diputar */}
-                    <pattern id="envLiner" width="9" height="9" patternUnits="userSpaceOnUse">
-                      <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z" fill="#c98f4a" transform="translate(1 3.5) scale(0.08 -0.08)" />
-                      <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z" fill="#c98f4a" transform="translate(5.5 8) scale(0.08 -0.08)" />
-                    </pattern>
+                    <linearGradient id="envLiner" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stopColor="#f3dccb" />
+                      <stop offset="0.45" stopColor="#fff3ea" />
+                    </linearGradient>
                   </defs>
                   <g className="flap-outside">
                     <path d="M0,0 C20,20 38,50 50,50 S80,20 100,0 Z" fill="#2e0312" opacity="0.35" />
@@ -260,7 +259,6 @@ function Letter({ targetName, lang, message, question }: LetterProps) {
                   </g>
                   <g className="flap-inside">
                     <path d="M0,0 C20,18 38,47.5 50,47.5 S80,18 100,0 Z" fill="#7d133a" />
-                    <path d="M4.5,0 C23,18 40,44.5 50,44.5 S77,18 95.5,0 Z" fill="#fff3ea" />
                     <path d="M4.5,0 C23,18 40,44.5 50,44.5 S77,18 95.5,0 Z" fill="url(#envLiner)" stroke="url(#envGold)" strokeWidth="0.5" />
                   </g>
                 </svg>

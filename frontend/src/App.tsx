@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import CursorHeart from './components/CursorHeart';
 
-// Dipisah supaya landing page tidak ikut mengunduh GSAP dan confetti milik halaman surat
+// Dipisah supaya landing page tidak ikut mengunduh GSAP dan bunga milik halaman surat
 const Landing = lazy(() => import('./components/Landing'));
 const Guide = lazy(() => import('./components/Guide'));
 const Letter = lazy(() => import('./components/Letter'));

@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import confetti from 'canvas-confetti';
 import gsap from 'gsap';
 import { LOCALE, type Lang } from '../lang';
 import { LETTER_TEXT } from './Letter.text';
+import { Blooms, Petals } from './Celebration';
+import { CELEBRATION_IMAGES } from './Celebration.images';
 
 const NO_IMAGES = [
     'https://i.pinimg.com/736x/1e/7c/6f/1e7c6ff7a0c26f7eaefbce683656193d.jpg',
@@ -82,33 +83,11 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, lang, question, onSucce
         preload([COUPLE_IMAGE, DATE_IMAGE]);
         onSuccess(noCount);
 
-        // Optimized lightweight confetti bursts for mobile
-        const duration = 2500;
-        const end = Date.now() + duration;
-        const particleCount = isMobile ? 18 : 40;
-        const defaults = { startVelocity: 25, spread: 360, ticks: 50, zIndex: 10000 };
-
-        const ticker = setInterval(() => {
-            const timeLeft = end - Date.now();
-            if (timeLeft <= 0) return clearInterval(ticker);
-            confetti({
-                ...defaults,
-                particleCount: Math.round(particleCount * (timeLeft / duration)),
-                origin: { x: Math.random(), y: Math.random() - 0.2 }
-            });
-        }, 320);
-
         setTimeout(() => {
             setCardFading(true);
             setTimeout(() => {
                 setCardFading(false);
                 setIsOfficiallyCouple(true);
-                confetti({
-                    particleCount: isMobile ? 50 : 110,
-                    spread: 100,
-                    origin: { y: 0.5 },
-                    zIndex: 10000
-                });
 
                 setTimeout(() => {
                     setCardFading(true);
@@ -117,12 +96,6 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, lang, question, onSucce
                         setJadianDate(today.toLocaleDateString(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
                         setCardFading(false);
                         setShowDateCard(true);
-                        confetti({
-                            particleCount: isMobile ? 65 : 140,
-                            spread: 120,
-                            origin: { y: 0.55 },
-                            zIndex: 10000
-                        });
                     }, 650);
                 }, 3000);
             }, 650);
@@ -207,6 +180,7 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, lang, question, onSucce
     // Entrance animation — clean and snappy
     useEffect(() => {
         if (!containerRef.current) return;
+        preload(CELEBRATION_IMAGES);
 
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
@@ -228,8 +202,13 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, lang, question, onSucce
         '-=0.3');
     }, []);
 
+    // Babak perayaan: diterima, resmi pacaran, tanggal jadian
+    const stage = showDateCard ? 3 : isOfficiallyCouple ? 2 : isAccepted ? 1 : 0;
+
     /* ─── Render ─── */
     return (
+        <>
+        {stage > 0 && <Petals />}
         <div
             ref={containerRef}
             className={`container${isShaking ? ' is-shaking' : ''}`}
@@ -242,6 +221,7 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, lang, question, onSucce
                 opacity: cardFading ? 0 : 1,
             }}
         >
+            {stage > 0 && <Blooms key={stage} count={stage * 4} />}
             {showDateCard ? (
                 /* ── TANGGAL JADIAN ── */
                 <>
@@ -354,6 +334,7 @@ const Gombalan: React.FC<GombalanProps> = ({ targetName, lang, question, onSucce
                 </>
             )}
         </div>
+        </>
     );
 };
 

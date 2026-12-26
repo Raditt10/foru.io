@@ -1,0 +1,75 @@
+/* Di belakang kedua lembar kertas kartu (z-index -1 dan -2), jadi tulisannya tidak pernah tertutup */
+.blooms {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  --bloom: clamp(150px, 44vw, 215px);
+}
+
+/* HP pendek: kartunya hampir setinggi layar, bunga besar akan menindih logo */
+@media (max-width: 600px) and (max-height: 780px) {
+  .blooms {
+    --bloom: 108px;
+  }
+}
+
+/* Lembar 5x5 berisi 25 gambar, dari kuncup sampai terbuka penuh. Diam = gambar terakhir */
+.blooms i {
+  --box: calc(var(--bloom) * var(--size));
+  position: absolute;
+  width: var(--box);
+  height: var(--box);
+  margin: calc(var(--box) * -0.78) 0 0 calc(var(--box) * -0.5);
+  background-position: 100% 100%;
+  background-size: 500% 500%;
+  rotate: var(--angle);
+  transform-origin: 50% 78%;
+  animation:
+    bloomColumn 0.34s steps(5, jump-none) var(--delay) 5 both,
+    bloomRow 1.7s steps(5, jump-none) var(--delay) both,
+    bloomRise 1.7s cubic-bezier(0.2, 0.9, 0.3, 1) var(--delay) backwards;
+}
+
+@keyframes bloomColumn {
+  from { background-position-x: 0%; }
+  to { background-position-x: 100%; }
+}
+
+@keyframes bloomRow {
+  from { background-position-y: 0%; }
+  to { background-position-y: 100%; }
+}
+
+@keyframes bloomRise {
+  from { opacity: 0; scale: 0.35; rotate: calc(var(--angle) - 22deg); }
+  20% { opacity: 1; }
+}
+
+.petals {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petals img {
+  position: absolute;
+  top: 0;
+  translate: 0 -15vh;
+  animation: petalFall linear 2 both;
+}
+
+@keyframes petalFall {
+  0% { translate: 0 -15vh; transform: rotate3d(1, 0.5, 0.3, 0deg); }
+  25% { translate: var(--drift) 17vh; }
+  50% { translate: 0 50vh; }
+  75% { translate: calc(var(--drift) * -0.8) 82vh; }
+  100% { translate: 0 115vh; transform: rotate3d(1, 0.5, 0.3, var(--turn)); }
+}
+
+/* Selama perayaan bunga besar di samping berhenti berayun, supaya tenaganya untuk bunga yang mekar */
+.letter:has(.petals) .garden .flower {
+  animation-play-state: paused;
+}

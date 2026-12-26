@@ -712,17 +712,16 @@
 
 .party i {
   position: absolute;
-  width: 9px;
-  height: 15px;
-  border-radius: 2px;
-  background: var(--pink);
+  width: 24px;
+  height: 24px;
+  background: url(../assets/flowers/petal-1.webp) center / contain no-repeat;
   left: calc(3% + var(--x) * 1%);
   top: calc(var(--y) * 1%);
   rotate: calc(var(--x) * 23deg);
 }
 
-.party i:nth-child(3n) { background: #ffb21a; }
-.party i:nth-child(3n + 1) { background: #a855d8; width: 12px; height: 7px; }
+.party i:nth-child(3n) { background-image: url(../assets/flowers/petal-2.webp); }
+.party i:nth-child(3n + 1) { background-image: url(../assets/flowers/petal-3.webp); width: 19px; height: 19px; }
 .party i:nth-child(1) { --x: 2; --y: 14; }
 .party i:nth-child(2) { --x: 12; --y: 52; }
 .party i:nth-child(3) { --x: 8; --y: 84; }
@@ -1127,7 +1126,7 @@
 
 .sheet { --wait: 0.25s; }
 
-/* Confetti menyebar dari balik kalender */
+/* Kelopak menyebar dari balik kalender */
 .party .calendar { --wait: 0.1s; }
 .party i { --wait: 0.28s; --from: calc((47 - var(--x)) * 3.5px) calc((50 - var(--y)) * 2px); }
 

@@ -267,14 +267,13 @@ const Landing = () => {
                         <svg className="open-envelope enter" viewBox="0 0 320 230" aria-hidden="true">
                             <defs>
                                 <linearGradient id="openPocket" x2="0" y2="1"><stop stopColor="#8a1742" /><stop offset="1" stopColor="#6a0e30" /></linearGradient>
-                                <pattern id="openLiner" width="22" height="22" patternUnits="userSpaceOnUse">
-                                    <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z" fill="#c98f4a" transform="translate(2 2) scale(0.2)" />
-                                    <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z" fill="#c98f4a" transform="translate(13 13) scale(0.2)" />
-                                </pattern>
+                                <linearGradient id="openLiner" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0.45" stopColor="#fff3ea" />
+                                    <stop offset="1" stopColor="#f3dccb" />
+                                </linearGradient>
                             </defs>
                             <g className="back">
                                 <path fill="#7d133a" d="M20 122C76 80 128 8 160 8s84 72 140 114z" />
-                                <path fill="#fff3ea" d="M33 122C86 80 132 16 160 16s74 64 127 106z" />
                                 <path fill="url(#openLiner)" stroke="#d3a25c" strokeWidth="1.5" d="M33 122C86 80 132 16 160 16s74 64 127 106z" />
                                 <path fill="#4a0820" d="M20 120h280v110H20z" />
                             </g>

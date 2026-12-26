@@ -3,6 +3,7 @@
   min-height: 100dvh;
   display: grid;
   place-items: center;
+  overflow: hidden; /* bunga di tepi kartu lebih lebar dari layar HP */
 }
 
 /* Cahaya di tengah supaya amplop dan kartu terasa menonjol */

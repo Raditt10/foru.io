@@ -32,7 +32,7 @@
 | **Amplop 3D** | Bisa diputar dengan mouse atau jari sebelum dibuka. |
 | **Surat buatan sendiri** | Tulis isi surat dan pertanyaannya sendiri, atau pakai teks bawaan. |
 | **Tombol "gamau" yang kabur** | Tiga kali nolak masih dilayani. Setelah itu tombolnya lari. |
-| **Perayaan** | Confetti dan tanggal jadian muncul begitu dijawab "IYA mau!". |
+| **Perayaan** | Bunga bermekaran di sekeliling kartu dan tanggal jadian muncul begitu dijawab "IYA mau!". |
 | **Dua bahasa** | Indonesia dan Inggris, dari halaman utama sampai isi surat. |
 | **Bot Discord** | Buat link lewat `!tembak <nama>`, dan terima kabar "IYA" di channel. |
 
@@ -56,7 +56,7 @@ Doi cukup membuka link-nya di browser HP atau laptop.
 1. **Amplop.** Digeser untuk memutar, diklik untuk membuka.
 2. **Surat.** Tulisanmu muncul bersama tombol "Baca yuk!".
 3. **Pertanyaan.** Ada tombol "IYA mau!" dan "gamau". Setiap kali "gamau" diklik, tombol "IYA" membesar. Setelah tiga kali, tombol "gamau" kabur saat didekati.
-4. **Perayaan.** Begitu "IYA" dipilih, confetti turun dan tanggal hari itu tampil sebagai tanggal jadian.
+4. **Perayaan.** Begitu "IYA" dipilih, bunga bermekaran, kelopaknya berjatuhan, dan tanggal hari itu tampil sebagai tanggal jadian.
 
 Ini buat seru-seruan. Kalau doi memang tidak mau, hargai jawabannya.
 
